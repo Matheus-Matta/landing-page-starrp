@@ -1,0 +1,50 @@
+name: Deploy no GitHub Pages
+
+# Publica sozinho a cada push na main (e pode ser disparado à mão na aba Actions).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/configure-pages@v5
+
+      - name: Separa só os arquivos do site
+        run: |
+          mkdir _site
+          cp -r index.html privacidade.html 404.html robots.txt sitemap.xml styles.css main.js assets .nojekyll _site/
+
+      # Cada publicação ganha uma versão nova no CSS/JS, então o navegador de quem
+      # já visitou o site baixa a versão atualizada em vez de usar a do cache.
+      # A data do sitemap também é atualizada para o Google saber que mudou.
+      - name: Versiona CSS/JS e atualiza a data do sitemap
+        run: |
+          v="${GITHUB_SHA::8}"
+          today="$(date -u +%Y-%m-%d)"
+          sed -i -E "s#(href=\"[^\"]*styles\.css)(\?v=[^\"]*)?\"#\1?v=${v}\"#g; s#(src=\"[^\"]*main\.js)(\?v=[^\"]*)?\"#\1?v=${v}\"#g" _site/*.html
+          sed -i -E "s#<lastmod>[^<]*</lastmod>#<lastmod>${today}</lastmod>#g" _site/sitemap.xml
+          grep -h -o 'styles\.css?v=[^"]*\|main\.js?v=[^"]*' _site/*.html || true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

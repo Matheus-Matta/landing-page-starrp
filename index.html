@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <script>document.documentElement.classList.add("js")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Starrp — ERP para comércio e varejo: PDV, retaguarda e app</title>
+  <meta name="description" content="Starrp é o ERP para comércio e varejo: PDV desktop com venda offline, NFC-e e NF-e, estoque, financeiro, multi-loja e app no celular. Planos a partir de R$ 149,90/mês." />
+  <link rel="canonical" href="https://matheus-matta.github.io/landing-page-starrp/" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Starrp" />
+  <meta property="og:url" content="https://matheus-matta.github.io/landing-page-starrp/" />
+  <meta property="og:title" content="Starrp — ERP para comércio e varejo, com IA" />
+  <meta property="og:description" content="PDV que funciona sem internet, NFC-e e NF-e, estoque, financeiro, app no celular e a Cosmos, a IA da sua loja. Teste 7 dias grátis." />
+  <meta property="og:image" content="https://matheus-matta.github.io/landing-page-starrp/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0a1a3a" />
+  <link rel="icon" type="image/png" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (CDN, sem build) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+      --font-display: "Sora", "DM Sans", ui-sans-serif, sans-serif;
+      --color-navy-950: #050d24;
+      --color-navy-900: #0a1a3a;
+      --color-navy-800: #12264f;
+      --color-navy-700: #1c3566;
+      --color-brand-50: #eff6ff;
+      --color-brand-100: #dbeafe;
+      --color-brand-200: #bfdbfe;
+      --color-brand-400: #60a5fa;
+      --color-brand-500: #3b82f6;
+      --color-brand-600: #2563eb;
+      --color-brand-700: #1d4ed8;
+      --color-brand-900: #1e3a8a;
+      --color-accent: #f59e0b;
+      --color-ink: #0a1a3a;
+      --color-muted: #42587a;
+    }
+  </style>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://matheus-matta.github.io/landing-page-starrp/#organization",
+          "name": "Starrp",
+          "url": "https://matheus-matta.github.io/landing-page-starrp/",
+          "logo": "https://matheus-matta.github.io/landing-page-starrp/assets/logo.png",
+          "legalName": "Stardev Ltda",
+          "taxID": "69.462.583/0001-79",
+          "email": "stardev.sistemas@gmail.com",
+          "address": { "@type": "PostalAddress", "streetAddress": "Rua Mauricio de Abreu, 786", "postalCode": "24425-300", "addressCountry": "BR" },
+          "contactPoint": { "@type": "ContactPoint", "telephone": "+55-21-96662-1486", "contactType": "sales", "availableLanguage": ["Portuguese"] }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Starrp",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web, Windows, Android, iOS",
+          "description": "ERP para comércio e varejo: PDV com venda offline, NFC-e e NF-e, estoque, financeiro, app móvel e IA.",
+          "publisher": { "@id": "https://matheus-matta.github.io/landing-page-starrp/#organization" },
+          "offers": { "@type": "AggregateOffer", "priceCurrency": "BRL", "lowPrice": "149.90", "highPrice": "799.90", "offerCount": "3" }
+        }
+      ]
+    }
+  </script>
+</head>
+<body class="bg-white font-sans text-ink antialiased selection:bg-brand-500 selection:text-white">
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <svg width="0" height="0" class="absolute" aria-hidden="true"><symbol id="cosmos-icon" viewBox="0 0 382 406"><path d="M0 0 C0.68433105 0.1659668 1.36866211 0.33193359 2.07373047 0.50292969 C24.23832324 5.881695 46.68374891 16.08905855 65.84375 28.4375 C66.43502686 28.81753174 67.02630371 29.19756348 67.63549805 29.58911133 C69.18449675 30.6036615 70.71248092 31.6501037 72.23828125 32.69921875 C75.75027095 34.3533808 77.31428715 34.12340145 81 33 C83.89222742 31.5393168 83.89222742 31.5393168 86.875 29.625 C110.72422958 15.45788471 137.66013477 5.61154353 165 1 C166.06089844 0.81050781 167.12179687 0.62101562 168.21484375 0.42578125 C190.71157057 -2.10481031 215.21511865 -1.07206882 233.83984375 13.171875 C236.34366591 15.35565974 238.68491808 17.61829702 241 20 C241.63421875 20.61359375 242.2684375 21.2271875 242.921875 21.859375 C258.07930249 37.5533486 259.41162344 58.63252847 259.2109375 79.18359375 C258.41449976 115.04787342 240.43754076 150.19496937 222.14819336 180.08666992 C220.97455407 181.98691574 220.97455407 181.98691574 220 184 C221.06549396 186.4502989 221.06549396 186.4502989 222.68359375 189.21484375 C223.27769043 190.2836377 223.87178711 191.35243164 224.48388672 192.45361328 C225.1285791 193.6032959 225.77327148 194.75297852 226.4375 195.9375 C239.74802215 220.11142223 249.56526163 245.67117266 254 273 C254.28810547 274.63775391 254.28810547 274.63775391 254.58203125 276.30859375 C257.11930692 298.71724337 255.47142271 323.09840103 241.1484375 341.44140625 C228.89030571 356.03972684 214.79874234 363.23073529 196 366 C181.21113438 366.79497079 166.36844367 366.82529682 152 363 C150.85700439 362.71793701 150.85700439 362.71793701 149.69091797 362.43017578 C123.82912891 356.01955286 96.67380599 344.98971018 75.18359375 329.01171875 C71.97396718 327.52461091 70.38837812 327.99035217 67 329 C63.95114804 330.49357022 61.04958238 332.2159435 58.125 333.9375 C36.42174672 346.27137906 12.47070973 355.073838 -12 360 C-13.11117187 360.226875 -14.22234375 360.45375 -15.3671875 360.6875 C-34.78673602 364.04051557 -57.00602464 363.75980874 -75 355 C-75.74378906 354.65324219 -76.48757812 354.30648438 -77.25390625 353.94921875 C-83.74808216 350.66260103 -88.82625449 346.06725332 -94 341 C-94.55558594 340.48050781 -95.11117187 339.96101563 -95.68359375 339.42578125 C-104.63369386 330.18462098 -109.3156901 316.43249087 -111 304 C-111.15210937 302.92878906 -111.30421875 301.85757812 -111.4609375 300.75390625 C-115.90665161 258.81600313 -95.69286273 214.03929409 -73 180 C-73.34937876 176.25462905 -74.65127306 173.42125181 -76.44140625 170.1484375 C-76.93866211 169.22490479 -77.43591797 168.30137207 -77.94824219 167.34985352 C-78.48094727 166.36815186 -79.01365234 165.3864502 -79.5625 164.375 C-91.97612413 140.97175392 -101.53242261 116.19624924 -106 90 C-106.19207031 88.94039063 -106.38414063 87.88078125 -106.58203125 86.7890625 C-108.18885893 72.22249383 -108.56721771 56.05015568 -104 42 C-103.64808594 40.88882813 -103.29617187 39.77765625 -102.93359375 38.6328125 C-97.37023111 22.7322447 -86.48300918 10.47557867 -71.6015625 2.69140625 C-49.63451834 -7.62500386 -22.98094908 -6.0623652 0 0 Z M-75.6875 29.125 C-87.72114787 41.85665528 -88.74116363 59.27169647 -88.34375 75.80078125 C-87.06070784 105.37032075 -74.34273989 134.5621687 -60 160 C-55.92672114 156.09205719 -52.39456043 151.90778759 -48.875 147.5 C-47.7157322 146.06308485 -46.55556324 144.62689631 -45.39453125 143.19140625 C-44.82041504 142.48129395 -44.24629883 141.77118164 -43.65478516 141.03955078 C-31.9322677 126.59134913 -19.25408301 113.17725892 -6.125 100 C-5.24537598 99.11570312 -4.36575195 98.23140625 -3.45947266 97.3203125 C1.5326248 92.34051318 6.61516838 87.55204027 12 83 C12.93658447 82.20335938 12.93658447 82.20335938 13.89208984 81.390625 C22.2356088 74.34108938 30.76608975 67.55942492 39.5 61 C40.31178711 60.38962891 41.12357422 59.77925781 41.95996094 59.15039062 C46.64998257 55.65737165 51.41133703 52.37121579 56.36523438 49.26171875 C56.90470703 48.84535156 57.44417969 48.42898437 58 48 C58 47.34 58 46.68 58 46 C41.01767098 36.28131948 24.18866177 27.83167125 5.625 21.5625 C4.37750977 21.13710938 3.13001953 20.71171875 1.84472656 20.2734375 C-6.05595771 17.68249938 -13.74290392 15.959654 -22 15 C-22.75039551 14.90984619 -23.50079102 14.81969238 -24.27392578 14.72680664 C-43.51992268 12.66183674 -60.97386492 15.86336839 -75.6875 29.125 Z M95 47 C98.24710923 50.32872419 101.57115289 53.390577 105.1875 56.3125 C106.62996094 57.48232422 106.62996094 57.48232422 108.1015625 58.67578125 C109.92471012 60.13773925 111.75222682 61.59428191 113.5859375 63.04296875 C118.68452612 67.07197963 123.58857804 71.24110344 128.3828125 75.62890625 C129.78805023 76.90200969 131.19913747 78.169434 132.64331055 79.39819336 C138.68854719 84.55926007 144.29448159 90.14257255 149.90014648 95.76977539 C151.5592732 97.43426277 153.22368051 99.09333447 154.88867188 100.75195312 C160.4696494 106.3291788 165.89675259 111.97757118 171 118 C171.92497843 119.04873527 172.85198884 120.09568267 173.78125 121.140625 C185.3032694 134.25551157 195.75382552 148.28960974 205.36328125 162.859375 C205.90339844 163.56578125 206.44351563 164.2721875 207 165 C207.66 165 208.32 165 209 165 C220.85941238 144.18921862 230.9482436 123.2424783 237 100 C237.50853516 98.18628906 237.50853516 98.18628906 238.02734375 96.3359375 C242.50447879 78.05602209 242.39996833 57.36244229 233.25 40.6875 C226.1113027 29.7308427 216.79057226 23.71517714 204.25 20.125 C166.6648622 12.6169641 127.15888641 28.87048954 95 47 Z M76 58 C58.90575214 69.44428615 42.53990028 81.51460131 27 95 C26.30003906 95.59941406 25.60007812 96.19882813 24.87890625 96.81640625 C15.28242113 105.09611795 6.10125342 113.80603174 -2.875 122.75 C-3.57616943 123.44657715 -4.27733887 124.1431543 -4.99975586 124.86083984 C-9.53674345 129.4113031 -13.81839427 134.12270897 -18 139 C-18.98509292 140.12941604 -19.97074431 141.25834527 -20.95703125 142.38671875 C-26.74464044 149.058823 -32.3569059 155.82186887 -37.66015625 162.88671875 C-39.22644172 164.97074133 -40.81801872 167.03598198 -42.43359375 169.08203125 C-43.17738281 170.04496094 -43.92117187 171.00789063 -44.6875 172 C-45.35136719 172.845625 -46.01523438 173.69125 -46.69921875 174.5625 C-48.18437346 176.88644388 -48.18437346 176.88644388 -48.00390625 179.359375 C-46.60941148 183.02738459 -44.50851487 186.07425631 -42.25 189.25 C-41.76337891 189.94456299 -41.27675781 190.63912598 -40.77539062 191.35473633 C-31.79247349 204.06488097 -22.19854073 216.24771076 -12 228 C-11.40058594 228.69996094 -10.80117187 229.39992187 -10.18359375 230.12109375 C-1.90388205 239.71757887 6.80603174 248.89874658 15.75 257.875 C16.44657715 258.57616943 17.1431543 259.27733887 17.86083984 259.99975586 C22.41138355 264.53682366 27.12511166 268.81558434 32 273 C33.08284619 273.94959234 34.16492181 274.90006435 35.24609375 275.8515625 C41.6109999 281.40268618 48.10883932 286.7368382 54.8125 291.875 C55.49304443 292.39787598 56.17358887 292.92075195 56.87475586 293.45947266 C61.78200578 297.1833594 66.84209113 300.63331264 72 304 C89.09493236 292.55525558 105.45685325 280.48241926 121 267 C121.67675781 266.42378906 122.35351562 265.84757813 123.05078125 265.25390625 C137.21141018 253.09456535 151.35782371 240.09776802 163.4375 225.84375 C165.20915434 223.75319788 167.04028758 221.7228841 168.875 219.6875 C173.40501949 214.57826046 177.78535147 209.37251901 182 204 C182.5878125 203.25234375 183.175625 202.5046875 183.78125 201.734375 C185.74833302 199.21206694 187.68920813 196.67138156 189.625 194.125 C190.2658252 193.30402832 190.90665039 192.48305664 191.56689453 191.63720703 C192.15583496 190.85200684 192.74477539 190.06680664 193.3515625 189.2578125 C193.88604004 188.5580127 194.42051758 187.85821289 194.97119141 187.13720703 C196.3299261 184.31462433 195.95407681 182.94090506 195 180 C193.48446375 177.48953156 191.94467827 175.13280259 190.25 172.75 C189.76265381 172.05471191 189.27530762 171.35942383 188.77319336 170.64306641 C179.50685044 157.53615503 169.58453507 145.06071651 159 133 C158.37867188 132.278125 157.75734375 131.55625 157.1171875 130.8125 C148.8590253 121.23781918 140.17242915 112.07963656 131.25 103.125 C130.55342285 102.42383057 129.8568457 101.72266113 129.13916016 101.00024414 C124.58847804 96.46303834 119.87167247 92.18821816 115 88 C113.95190372 87.07429758 112.90495308 86.14729577 111.859375 85.21875 C104.94649928 79.14661449 97.79772917 73.45967848 90.4375 67.9375 C89.5805957 67.29425781 88.72369141 66.65101562 87.84082031 65.98828125 C83.9835097 63.12084592 80.15247032 60.42974828 76 58 Z M-61 197 C-79.5983375 229.58520197 -99.59436322 269.41045821 -91 308 C-87.14191465 320.34297232 -79.73862525 331.34175847 -68.10546875 337.54296875 C-38.82950578 350.35824907 -5.99979048 340.81532536 22.26757812 329.80419922 C29.42814677 326.92912242 36.29210086 323.53261957 43.12988281 319.96728516 C46.40165589 318.2750182 49.70250862 316.64146646 53 315 C49.77269234 311.69172047 46.47265517 308.64960267 42.875 305.75 C41.43447266 304.58210938 41.43447266 304.58210938 39.96484375 303.390625 C38.98644531 302.60171875 38.00804687 301.8128125 37 301 C30.71335299 295.92871312 24.54457567 290.78680998 18.58203125 285.3359375 C17.18969806 284.07630777 15.79136608 282.82256949 14.36108398 281.60620117 C8.31440315 276.44367141 2.70696294 270.85887753 -2.90014648 265.23022461 C-4.5592732 263.56573723 -6.22368051 261.90666553 -7.88867188 260.24804688 C-13.4696494 254.6708212 -18.89675259 249.02242882 -24 243 C-24.92497843 241.95126473 -25.85198884 240.90431733 -26.78125 239.859375 C-38.04764083 227.0357405 -48.52358673 213.39938897 -57.58203125 198.921875 C-58.04996094 198.28765625 -58.51789062 197.6534375 -59 197 C-59.66 197 -60.32 197 -61 197 Z M206 202 C204.08996104 204.38150427 202.28362914 206.77620331 200.5 209.25 C195.81987187 215.63990072 190.95148996 221.75724272 185.765625 227.7421875 C183.79466192 229.78487699 183.79466192 229.78487699 184 232 C183.34 232 182.68 232 182 232 C180.49726114 233.44683052 180.49726114 233.44683052 178.9375 235.375 C171.63298395 244.01011133 163.95222216 252.20957075 155.9375 260.1875 C154.6680957 261.46270508 154.6680957 261.46270508 153.37304688 262.76367188 C148.41067475 267.71839193 143.33206872 272.44764407 138 277 C136.91689147 277.9492931 135.83481095 278.89976078 134.75390625 279.8515625 C120.61801238 292.18091023 105.60967522 303.59354985 90 314 C90 314.66 90 315.32 90 316 C122.00850493 334.26918176 162.06284111 354.80527591 200 346 C212.44877374 342.37263622 222.46692591 335.90651528 229.37109375 324.79296875 C239.33323087 306.49456258 237.71167917 283.67956562 233 264 C232.83902832 263.30165039 232.67805664 262.60330078 232.51220703 261.88378906 C228.04452902 242.92298077 219.97138423 225.21206747 211 208 C209.9963686 206.00181983 208.99511303 204.00243603 208 202 C207.34 202 206.68 202 206 202 Z" fill="currentColor" transform="translate(117,22)"/></symbol></svg>
+
+  <!-- ============ HEADER ============ -->
+  <div class="announce bg-navy-900 px-4 py-2.5 text-center text-sm font-medium text-white">
+    <span class="mr-1.5 inline-block rounded-full bg-amber-400 px-2 py-0.5 text-xs font-bold text-navy-900">Grátis</span>
+    Teste o Starrp por 7 dias, sem cartão de crédito.
+    <a href="#contato" class="ml-1 whitespace-nowrap font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">Começar agora ›</a>
+  </div>
+  <header id="topo" class="sticky top-0 z-50 px-3 pt-3">
+    <nav class="nav-shell mx-auto flex max-w-7xl items-center justify-between rounded-xl bg-white/90 px-5 py-3 backdrop-blur">
+      <a href="#topo" class="flex items-center" aria-label="Starrp, início">
+        <img src="assets/logo.png" alt="Starrp" width="351" height="96" class="h-7 w-auto" />
+      </a>
+      <ul class="hidden items-center gap-7 text-[15px] font-medium text-ink lg:flex">
+        <li><a class="nav-link" href="#produtos">Produtos</a></li>
+        <li><a class="nav-link" href="#inteligencia">Inteligência</a></li>
+        <li><a class="nav-link" href="#recursos">Recursos</a></li>
+        <li><a class="nav-link" href="#modulos">Módulos</a></li>
+        <li><a class="nav-link" href="#seguranca">Segurança</a></li>
+        <li><a class="nav-link" href="#planos">Planos e preços</a></li>
+      </ul>
+      <div class="hidden items-center gap-3 lg:flex">
+        <a href="#faq" class="btn btn-outline">Dúvidas</a>
+        <a href="#contato" class="btn btn-primary">Fale com vendas <span aria-hidden="true">›</span></a>
+      </div>
+      <button id="menu-btn" class="rounded-md p-2 text-ink lg:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </nav>
+    <div id="menu-mobile" class="mx-auto mt-2 hidden max-w-7xl rounded-xl bg-white p-4 shadow-xl lg:hidden">
+      <a class="block rounded-md px-3 py-2 font-medium hover:bg-brand-50" href="#produtos">Produtos</a>
+      <a class="block rounded-md px-3 py-2 font-medium hover:bg-brand-50" href="#inteligencia">Inteligência</a>
+      <a class="block rounded-md px-3 py-2 font-medium hover:bg-brand-50" href="#recursos">Recursos</a>
+      <a class="block rounded-md px-3 py-2 font-medium hover:bg-brand-50" href="#modulos">Módulos</a>
+      <a class="block rounded-md px-3 py-2 font-medium hover:bg-brand-50" href="#seguranca">Segurança</a>
+      <a class="block rounded-md px-3 py-2 font-medium hover:bg-brand-50" href="#planos">Planos e preços</a>
+      <a class="block rounded-md px-3 py-2 font-medium hover:bg-brand-50" href="#faq">Dúvidas</a>
+      <a class="btn btn-primary mt-3 w-full" href="#contato">Fale com vendas ›</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ============ HERO ============ -->
+    <section class="relative -mt-[76px] overflow-hidden pt-[76px]">
+      <div class="ribbon" aria-hidden="true">
+        <div class="ribbon-band ribbon-a"></div>
+        <div class="ribbon-band ribbon-b"></div>
+        <div class="ribbon-band ribbon-c"></div>
+      </div>
+
+      <div class="relative mx-auto max-w-7xl px-6 pb-20 pt-24 sm:px-10 lg:pb-24 lg:pt-32">
+        <p class="hero-pill">ERP para comércio e varejo <span class="text-brand-600">· com inteligência artificial</span></p>
+        <h1 class="mt-6 max-w-2xl text-3xl font-semibold leading-[1.15] tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]">
+          O ERP que vende, controla o estoque e acompanha o preço da concorrência.
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+          PDV que funciona sem internet, NFC-e e NF-e, financeiro e app no celular. Com a Cosmos, a IA que conversa com os dados da sua loja, da <span id="rotator" class="rotator font-semibold text-brand-600">primeira loja</span> à rede inteira.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href="#planos" class="btn btn-primary">Ver planos a partir de R$ 149,90 <span aria-hidden="true">›</span></a>
+          <a href="#contato" class="btn btn-outline">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+            Agendar demonstração grátis
+          </a>
+        </div>
+      </div>
+
+      <!-- faixa de diferenciais -->
+      <div class="relative border-t border-slate-100 bg-white/85 backdrop-blur">
+        <div class="mx-auto grid max-w-7xl grid-cols-2 gap-y-1 px-4 py-4 sm:grid-cols-4 lg:grid-cols-7">
+          <a href="#inteligencia" class="hl-item"><svg class="h-4 w-4 shrink-0 text-brand-600" viewBox="0 0 382 406" aria-hidden="true"><use href="#cosmos-icon"/></svg>Cosmos IA</a>
+          <a href="#precificador" class="hl-item"><span class="hl-dot bg-amber-500"></span>Preço da concorrência</a>
+          <a href="#seo" class="hl-item"><span class="hl-dot bg-sky-500"></span>SEO analítico</a>
+          <a href="#recursos" class="hl-item"><span class="hl-dot bg-navy-900"></span>PDV sem internet</a>
+          <a href="#recursos" class="hl-item"><span class="hl-dot bg-brand-600"></span>NFC-e e NF-e</a>
+          <a href="#recursos" class="hl-item"><span class="hl-dot bg-amber-500"></span>Cobrança Pix e boleto</a>
+          <a href="#recursos" class="hl-item"><span class="hl-dot bg-sky-500"></span>WMS e etiquetas</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BENTO / PRODUTOS ============ -->
+    <section id="produtos" class="bg-slate-50 py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="mb-12 max-w-3xl px-2">
+          <p class="eyebrow">Produtos</p>
+          <h2 class="section-title"><span class="text-ink">Tudo o que a loja precisa, num sistema só.</span> <span class="text-muted">Venda no balcão, no celular e em várias filiais com o mesmo cadastro, o mesmo estoque e o mesmo caixa.</span></h2>
+        </div>
+
+        <div class="grid gap-5 lg:grid-cols-3">
+          <!-- card PDV + retaguarda -->
+          <article class="bento lg:col-span-2" data-reveal>
+            <h3 class="bento-title">Venda no balcão, no celular e na retaguarda<br class="hidden sm:block" /> (mesmo sem internet)</h3>
+
+            <div class="relative mt-8 flex items-end gap-4">
+              <!-- mock: terminal de pagamento / app -->
+              <div class="phone hidden shrink-0 sm:block">
+                <div class="phone-screen">
+                  <img src="assets/mark.png" alt="Starrp" width="128" height="128" loading="lazy" class="mx-auto mb-2 h-8 w-8" />
+                  <p class="text-center text-[11px] text-muted">Pagar Mercadinho Sol</p>
+                  <p class="text-center text-2xl font-semibold">R$ 54,60</p>
+                  <p class="mb-3 text-center text-[10px] text-muted">Aproxime, insira ou pague com PIX</p>
+                  <dl class="space-y-1.5 text-[10px]">
+                    <div class="flex justify-between border-b border-slate-100 pb-1"><dt>Café 500g</dt><dd>R$ 24,90</dd></div>
+                    <div class="flex justify-between border-b border-slate-100 pb-1"><dt>Leite integral ×3</dt><dd>R$ 17,70</dd></div>
+                    <div class="flex justify-between border-b border-slate-100 pb-1"><dt>Pão de forma</dt><dd>R$ 12,00</dd></div>
+                    <div class="flex justify-between font-semibold"><dt>Total</dt><dd>R$ 54,60</dd></div>
+                  </dl>
+                  <div class="mt-3 rounded bg-brand-600 py-1.5 text-center text-[10px] font-semibold text-white">Continuar</div>
+                </div>
+              </div>
+
+              <!-- mock: PDV desktop -->
+              <div class="browser flex-1">
+                <div class="flex items-center gap-1.5 border-b border-slate-100 bg-slate-50 px-3 py-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span><span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span><span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
+                  <span class="mx-auto flex items-center gap-1.5 rounded-full bg-white px-4 py-0.5 text-[10px] text-muted"><img src="assets/logo.png" alt="Starrp" width="351" height="96" loading="lazy" class="h-2.5 w-auto" /> PDV · Caixa 01</span>
+                </div>
+                <div class="grid grid-cols-5 text-[11px]">
+                  <div class="col-span-3 border-r border-slate-100 p-4">
+                    <div class="mb-3 flex items-center justify-between">
+                      <p class="font-semibold">Venda nº 18.204</p>
+                      <span id="net-pill" class="net-pill">● online</span>
+                    </div>
+                    <div class="mb-3 rounded border border-slate-200 px-2 py-1.5 text-muted">Código de barras ou nome do produto (F2)</div>
+                    <ul id="pdv-items" class="space-y-1.5">
+                      <li class="pdv-row"><span>Arroz tipo 1 5kg</span><span>R$ 29,90</span></li>
+                      <li class="pdv-row"><span>Feijão carioca 1kg ×2</span><span>R$ 17,80</span></li>
+                      <li class="pdv-row"><span>Óleo de soja 900ml</span><span>R$ 7,49</span></li>
+                    </ul>
+                    <div class="mt-4 grid grid-cols-3 gap-1.5 text-[10px] font-medium">
+                      <span class="pay-chip bg-emerald-500 text-white">PIX</span>
+                      <span class="pay-chip bg-navy-900 text-white">Cartão</span>
+                      <span class="pay-chip border border-slate-200">Dinheiro</span>
+                    </div>
+                  </div>
+                  <div class="col-span-2 p-4">
+                    <p class="mb-3 font-semibold">Resumo</p>
+                    <dl class="space-y-1.5">
+                      <div class="flex justify-between"><dt class="text-muted">Subtotal</dt><dd id="pdv-sub">R$ 55,19</dd></div>
+                      <div class="flex justify-between"><dt class="text-muted">Desconto</dt><dd>R$ 0,00</dd></div>
+                      <div class="flex justify-between border-t border-slate-100 pt-1.5 font-semibold"><dt>Total</dt><dd id="pdv-total">R$ 55,19</dd></div>
+                    </dl>
+                    <div class="mt-4 rounded-md bg-brand-50 p-2 text-[10px] text-brand-700">
+                      <p class="font-semibold">NFC-e autorizada</p>
+                      <p class="text-brand-600/80">Chave 3526…0418 · SEFAZ</p>
+                    </div>
+                    <div class="mt-3 rounded bg-brand-600 py-1.5 text-center text-[10px] font-semibold text-white">Finalizar (F10)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- card financeiro -->
+          <article class="bento bento-blue" data-reveal>
+            <h3 class="bento-title">Financeiro e caixa sem planilha</h3>
+            <div class="relative mt-8 space-y-3">
+              <div class="mini-card">
+                <div><p class="text-sm font-semibold">Fechamento de caixa</p><p class="text-xs text-muted">Conferência cega por operador</p></div>
+                <p class="mt-3 text-xs font-semibold">Meta de vendas do mês</p>
+                <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100"><div class="meter h-full rounded-full"></div></div>
+              </div>
+              <div class="mini-card">
+                <p class="text-xs text-muted">Faturamento dos últimos 30 dias</p>
+                <p id="fat" class="text-lg font-semibold tabular-nums">R$ 0</p>
+                <div id="bars" class="mt-3 flex h-28 items-end gap-[3px]"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- cards menores -->
+          <article class="bento small" data-reveal>
+            <h3 class="text-xl font-semibold">Fiscal sem dor de cabeça</h3>
+            <p class="mt-2 text-muted">NFC-e e NF-e emitidas direto do PDV, com contingência offline, DANFE, cancelamento e recebimento de NF-e de entrada (DF-e).</p>
+          </article>
+          <article class="bento small" data-reveal>
+            <h3 class="text-xl font-semibold">Cosmos, a IA do seu varejo</h3>
+            <p class="mt-2 text-muted">Pergunte em português: “o que mais vendeu ontem?”, “quais produtos estão parados?”. A Cosmos responde com os dados da sua loja.</p>
+          </article>
+          <article class="bento small" data-reveal>
+            <h3 class="text-xl font-semibold">Uma loja ou uma rede</h3>
+            <p class="mt-2 text-muted">Cadastro de produtos e clientes compartilhado pela rede; vendas, caixa e estoque isolados por loja. Cada usuário vê só as filiais dele.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INTELIGÊNCIA ============ -->
+    <section id="inteligencia" class="bg-white py-24">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="mb-16 max-w-3xl">
+          <p class="eyebrow">Inteligência</p>
+          <h2 class="section-title"><span class="text-ink">O que nenhum caixa comum faz por você.</span> <span class="text-muted">IA que trabalha com os seus números, preço comparado com o mercado e produtos prontos para aparecer no Google.</span></h2>
+        </div>
+
+        <!-- Cosmos -->
+        <div class="ai-row" data-reveal>
+          <div>
+            <span class="cosmos-lockup"><svg class="h-5 w-5" viewBox="0 0 382 406" aria-hidden="true"><use href="#cosmos-icon"/></svg><b>Cosmos</b><span>assistente de IA</span></span>
+            <h3 class="ai-title">Pergunte à sua loja, em português.</h3>
+            <p class="mt-3 text-muted">A Cosmos responde com os dados da sua conta, monta relatórios e até executa tarefas, sempre com as mesmas permissões de quem pergunta.</p>
+            <ul class="mt-6 space-y-3 text-[15px]">
+              <li class="flex gap-3"><span class="ck">✓</span><span>Conversa por texto ou por voz</span></li>
+              <li class="flex gap-3"><span class="ck">✓</span><span>Lê a planilha que você manda e gera relatório com gráfico e Excel</span></li>
+              <li class="flex gap-3"><span class="ck">✓</span><span>Faz cadastros e ajustes e pede sua confirmação antes</span></li>
+              <li class="flex gap-3"><span class="ck">✓</span><span>Toda manhã entrega o resumo do dia anterior para quem supervisiona</span></li>
+              <li class="flex gap-3"><span class="ck">✓</span><span>Avisa sozinha sobre cadastro errado: CPF inválido, documento repetido, preço incoerente</span></li>
+              <li class="flex gap-3"><span class="ck">✓</span><span>Sugere onde guardar cada produto no depósito, com base nas vendas</span></li>
+            </ul>
+          </div>
+          <div class="mock-panel">
+            <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
+              <span class="cosmos-avatar h-8 w-8"><svg class="h-4 w-4" viewBox="0 0 382 406" aria-hidden="true"><use href="#cosmos-icon"/></svg></span>
+              <p class="text-sm font-semibold">Cosmos</p><span class="ml-auto text-xs text-emerald-600">● online</span>
+            </div>
+            <div class="mt-4 space-y-3 text-sm">
+              <p class="bubble-user">Quais produtos estão parados há mais de 60 dias?</p>
+              <div class="bubble-ai">
+                <p>Encontrei <b>14 produtos</b> sem venda há mais de 60 dias. Os 3 com mais dinheiro parado:</p>
+                <table class="mt-3 w-full text-xs">
+                  <tr class="text-muted"><td>Produto</td><td class="text-right">Estoque</td><td class="text-right">Valor</td></tr>
+                  <tr><td>Panela de pressão 7L</td><td class="text-right">18</td><td class="text-right">R$ 2.142</td></tr>
+                  <tr><td>Ventilador de mesa 40cm</td><td class="text-right">11</td><td class="text-right">R$ 1.639</td></tr>
+                  <tr><td>Jogo de cama casal</td><td class="text-right">9</td><td class="text-right">R$ 1.071</td></tr>
+                </table>
+                <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+                  <span class="chip">Exportar Excel</span><span class="chip">Criar promoção</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs text-muted">
+                Pergunte qualquer coisa sobre a loja… <span class="ml-auto">🎙</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Precificador -->
+        <div id="precificador" class="ai-row ai-row-rev" data-reveal>
+          <div>
+            <span class="ai-tag bg-amber-50 text-amber-700">Precificador da concorrência</span>
+            <h3 class="ai-title">Saiba se o seu preço está certo, todo dia.</h3>
+            <p class="mt-3 text-muted">O Starrp pesquisa o preço dos seus produtos no mercado e sugere o ajuste, sem nunca passar da sua margem mínima.</p>
+            <ul class="mt-6 space-y-3 text-[15px]">
+              <li class="flex gap-3"><span class="ck">✓</span><span>Varredura automática do mercado, de hora em hora</span></li>
+              <li class="flex gap-3"><span class="ck">✓</span><span>A IA confere se a oferta é mesmo o seu produto antes de comparar</span></li>
+              <li class="flex gap-3"><span class="ck">✓</span><span>Referência pela mediana do mercado, sem anúncio fora da curva</span></li>
+              <li class="flex gap-3"><span class="ck">✓</span><span>Nunca sugere preço abaixo do custo mais a margem mínima</span></li>
+              <li class="flex gap-3"><span class="ck">✓</span><span>Você aprova ou recusa cada sugestão; nada muda sozinho</span></li>
+              <li class="flex gap-3"><span class="ck">✓</span><span>A equipe também pode lançar a pesquisa de preço por planilha</span></li>
+            </ul>
+          </div>
+          <div class="mock-panel">
+            <div class="flex items-start justify-between">
+              <div><p class="text-xs text-muted">Produto</p><p class="font-semibold">Café torrado 500g</p></div>
+              <span class="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">Acima do mercado</span>
+            </div>
+            <div class="mt-5 grid grid-cols-3 gap-3 text-center">
+              <div class="stat-box"><p class="text-xs text-muted">Seu preço</p><p class="text-lg font-bold">R$ 24,90</p></div>
+              <div class="stat-box"><p class="text-xs text-muted">Mediana</p><p class="text-lg font-bold text-brand-600">R$ 22,40</p></div>
+              <div class="stat-box"><p class="text-xs text-muted">Seu piso</p><p class="text-lg font-bold">R$ 19,80</p></div>
+            </div>
+            <div class="mt-5">
+              <p class="mb-2 text-xs font-semibold text-muted">Faixa do mercado (6 ofertas pareadas)</p>
+              <div class="price-track">
+                <span class="price-band"></span>
+                <span class="price-pin" style="left:42%" title="mediana"></span>
+                <span class="price-pin price-pin-you" style="left:84%" title="seu preço"></span>
+              </div>
+              <div class="mt-1 flex justify-between text-[11px] text-muted"><span>R$ 19,90</span><span>R$ 26,50</span></div>
+            </div>
+            <div class="mt-5 flex items-center justify-between rounded-lg bg-brand-50 p-3">
+              <div><p class="text-xs text-brand-700">Sugestão</p><p class="font-bold text-brand-700">R$ 22,90 · margem 16%</p></div>
+              <div class="flex gap-2 text-xs font-semibold"><span class="rounded-md bg-brand-600 px-3 py-1.5 text-white">Aprovar</span><span class="rounded-md border border-slate-300 bg-white px-3 py-1.5">Recusar</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEO -->
+        <div id="seo" class="ai-row" data-reveal>
+          <div>
+            <span class="ai-tag bg-sky-50 text-sky-700">Analítico de SEO</span>
+            <h3 class="ai-title">Produtos com o nome que o cliente procura.</h3>
+            <p class="mt-3 text-muted">Cada produto recebe uma nota e a lista do que melhorar, com o volume de busca real do Google para escolher as palavras certas.</p>
+            <ul class="mt-6 space-y-3 text-[15px]">
+              <li class="flex gap-3"><span class="ck">✓</span><span>Nota de 0 a 100 por produto, com o motivo de cada ponto</span></li>
+              <li class="flex gap-3"><span class="ck">✓</span><span>Volume de busca mensal das palavras, direto do Google</span></li>
+              <li class="flex gap-3"><span class="ck">✓</span><span>Traduz abreviação de cadastro (“C/ COLCH”) para o que o cliente digita</span></li>
+              <li class="flex gap-3"><span class="ck">✓</span><span>A IA reescreve nome, título e resumo sem inventar informação</span></li>
+              <li class="flex gap-3"><span class="ck">✓</span><span>Nada é publicado sem a sua aprovação</span></li>
+            </ul>
+          </div>
+          <div class="mock-panel">
+            <div class="flex items-center gap-5">
+              <div class="score-ring" style="--p:91"><span>91</span></div>
+              <div>
+                <p class="text-xs text-muted">Nota de SEO</p>
+                <p class="font-semibold">de <span class="text-red-500">42</span> para <span class="text-emerald-600">91</span> com as sugestões</p>
+              </div>
+            </div>
+            <div class="mt-5 space-y-2 text-sm">
+              <p class="text-xs font-semibold text-muted">Nome do produto</p>
+              <p class="rounded-lg bg-red-50 px-3 py-2 font-mono text-xs text-red-700 line-through">CAMA BOX CASAL C/ COLCH ESP D33</p>
+              <p class="rounded-lg bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-800">Cama box casal com colchão de espuma D33</p>
+            </div>
+            <div class="mt-5">
+              <p class="mb-2 text-xs font-semibold text-muted">Palavras com mais busca</p>
+              <div class="space-y-2 text-xs">
+                <div class="kw"><span>cama box casal</span><span class="kw-bar" style="--w:100%"></span><b>18,1 mil/mês</b></div>
+                <div class="kw"><span>cama box com colchão</span><span class="kw-bar" style="--w:55%"></span><b>9,9 mil/mês</b></div>
+                <div class="kw"><span>colchão d33 casal</span><span class="kw-bar" style="--w:24%"></span><b>4,4 mil/mês</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NÚMEROS ============ -->
+    <section class="stats-band relative overflow-hidden py-20 text-white">
+      <div class="mx-auto grid max-w-7xl gap-10 px-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-reveal><p class="stat text-brand-400"><span data-count="4">0</span></p><p class="stat-label">apps: retaguarda web, PDV desktop, PDV web e app móvel</p></div>
+        <div data-reveal><p class="stat text-sky-300"><span data-count="9">0</span></p><p class="stat-label">módulos para ligar conforme a loja cresce</p></div>
+        <div data-reveal><p class="stat text-white"><span data-count="19">0</span></p><p class="stat-label">cargos prontos, da direção ao estoquista, com permissões por função</p></div>
+        <div data-reveal><p class="stat text-amber-400"><span data-count="30">0</span> dias</p><p class="stat-label">de autorização offline do gerente no caixa, sem servidor no ar</p></div>
+      </div>
+    </section>
+
+    <!-- ============ RECURSOS ============ -->
+    <section id="recursos" class="bg-slate-50 py-24">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="mb-14 max-w-3xl">
+          <p class="eyebrow">Recursos</p>
+          <h2 class="section-title"><span class="text-ink">Tudo o que vem no Starrp.</span> <span class="text-muted">Recursos pensados para o dia a dia do varejo, do balcão ao fechamento do mês.</span></h2>
+        </div>
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <article class="feat-card" data-reveal>
+            <h3 class="text-lg font-semibold">Vendas e PDV</h3>
+            <ul class="mt-5 space-y-2.5 text-[15px] text-muted"><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Caixa que vende sem internet e envia tudo quando a rede volta</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Leitura de código de barras e de etiqueta de balança</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Autorização do gerente no próprio caixa (desconto, cancelamento, sangria)</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Fechamento cego do caixa, com tolerância por loja</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Troca, devolução e vale-troca</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Cobrança nunca duplicada, mesmo se o envio repetir</span></li></ul>
+          </article>
+          <article class="feat-card" data-reveal>
+            <h3 class="text-lg font-semibold">Clientes e promoções</h3>
+            <ul class="mt-5 space-y-2.5 text-[15px] text-muted"><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Promoções com período e tabela de preços</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Cupons por CPF ou por grupo de clientes</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Relatório que mostra se a promoção se pagou</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Avaliação de produto e de entrega, com fotos</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Carteira de crédito do cliente</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Comissão de vendedores com pagamento pelo financeiro</span></li></ul>
+          </article>
+          <article class="feat-card" data-reveal>
+            <h3 class="text-lg font-semibold">Estoque e logística</h3>
+            <ul class="mt-5 space-y-2.5 text-[15px] text-muted"><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Grade de variantes (tamanho × cor) e ficha técnica</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Depósito endereçado (WMS), lotes e volumes</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Lista de separação na ordem do caminho do depósito</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Etiquetas de gôndola, lote e endereço na impressora térmica</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Transferência entre filiais</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Frete por distância a partir do CEP, ou retirada na loja</span></li></ul>
+          </article>
+          <article class="feat-card" data-reveal>
+            <h3 class="text-lg font-semibold">Fiscal</h3>
+            <ul class="mt-5 space-y-2.5 text-[15px] text-muted"><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>NFC-e e NF-e emitidas no caixa, com contingência</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>DANFE A4 e cupom de 80 mm</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Cancelamento de nota pelo sistema</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Notas dos fornecedores chegam sozinhas da SEFAZ</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Itens da nota casados automaticamente com os seus produtos</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Custo real de compra com frete, IPI e ICMS-ST</span></li></ul>
+          </article>
+          <article class="feat-card" data-reveal>
+            <h3 class="text-lg font-semibold">Financeiro</h3>
+            <ul class="mt-5 space-y-2.5 text-[15px] text-muted"><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Contas a pagar e a receber, com parcelas e anexos</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Contas recorrentes geradas sozinhas</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Cobrança por boleto, Pix e cartão (Asaas e Stripe) com baixa automática</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Fluxo de caixa realizado e previsto</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>DRE gerencial e fechamento do período</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Caixa da loja integrado: sangria e suprimento lançados sozinhos</span></li></ul>
+          </article>
+          <article class="feat-card" data-reveal>
+            <h3 class="text-lg font-semibold">Gestão e controle</h3>
+            <ul class="mt-5 space-y-2.5 text-[15px] text-muted"><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Várias lojas na mesma conta, cada uma com seus dados</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>19 cargos prontos, com permissões por função</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Histórico de cada alteração: quem, quando e o quê</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Relatórios cruzados, com exportação em Excel e CSV</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>App no celular: venda, estoque, relatórios e alertas</span></li><li class="flex gap-2.5"><span class="ck-sm">✓</span><span>Servidor local para a loja seguir sem internet</span></li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MÓDULOS ============ -->
+    <section id="modulos" class="bg-white py-24">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="mb-14 max-w-3xl">
+          <p class="eyebrow">Módulos</p>
+          <h2 class="section-title"><span class="text-ink">Comece pelo essencial.</span> <span class="text-muted">Ligue estoque, financeiro, precificação e IA quando fizer sentido para o seu negócio.</span></h2>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" id="modules-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ PLATAFORMA (dark) ============ -->
+    <section id="plataforma" class="dark-section relative overflow-hidden text-white">
+      <div class="mx-auto max-w-7xl">
+        <div class="px-6 py-24 sm:px-16">
+          <h2 class="max-w-3xl text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
+            Infraestrutura confiável para cada ponto de venda. <span class="text-brand-400">Retaguarda na nuvem, caixa que não para e app no bolso, conversando entre si o tempo todo.</span>
+          </h2>
+          <div class="mt-10 flex flex-wrap gap-3">
+            <a href="#planos" class="btn btn-primary">Ver planos e preços <span aria-hidden="true">›</span></a>
+            <a href="#seguranca" class="btn btn-outline-light">Como protegemos seus dados</a>
+          </div>
+        </div>
+
+        <div class="border-t border-white/10 px-6 py-24 sm:px-16">
+          <h3 class="max-w-3xl text-2xl font-medium leading-snug sm:text-3xl">
+            Conecte cada parte da operação. <span class="text-brand-400">Do caixa ao contador: PDV, estoque, SEFAZ, servidor local na loja e relatórios, tudo no mesmo lugar.</span>
+          </h3>
+
+          <div class="diagram relative mx-auto mt-16 max-w-4xl" aria-label="Diagrama: o Starrp no centro, ligado ao PDV, app, retaguarda, SEFAZ, servidor local, financeiro, Cosmos e relatórios">
+            <svg class="absolute inset-0 h-full w-full" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">
+              <g class="flow" fill="none" stroke-width="1.5">
+                <path d="M400 210 V130 H200 V60" />
+                <path d="M400 210 V130 H600 V60" />
+                <path d="M400 210 H120" />
+                <path d="M400 210 H680" />
+                <path d="M400 210 V290 H200 V360" />
+                <path d="M400 210 V290 H600 V360" />
+                <path d="M400 210 V60" />
+                <path d="M400 210 V360" />
+              </g>
+            </svg>
+            <div class="node" style="left:25%;top:14%">PDV desktop</div>
+            <div class="node" style="left:50%;top:14%">Retaguarda web</div>
+            <div class="node" style="left:75%;top:14%">App móvel</div>
+            <div class="node node-accent" style="left:15%;top:50%">SEFAZ · NFC-e / NF-e</div>
+            <div class="node node-accent inline-flex items-center gap-1.5" style="left:85%;top:50%"><svg class="h-4 w-4" viewBox="0 0 382 406" aria-hidden="true"><use href="#cosmos-icon"/></svg>Cosmos IA</div>
+            <div class="node" style="left:25%;top:86%">Servidor local</div>
+            <div class="node" style="left:50%;top:86%">Relatórios e DRE</div>
+            <div class="node" style="left:75%;top:86%">Financeiro</div>
+            <div class="hub" style="left:50%;top:50%"><img src="assets/logo-white.png" alt="Starrp" width="351" height="96" loading="lazy" class="w-36 sm:w-44" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SEGURANÇA ============ -->
+    <section id="seguranca" class="bg-white py-24">
+      <div class="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-2">
+        <div>
+          <p class="eyebrow">Segurança</p>
+          <h2 class="section-title"><span class="text-ink">Seus dados protegidos em cada camada.</span> <span class="text-muted">Do login ao certificado digital, cada acesso é conferido no servidor.</span></h2>
+          <a href="#contato" class="btn btn-primary mt-8">Falar com um especialista ›</a>
+        </div>
+        <ul class="grid gap-4 sm:grid-cols-2">
+          <li class="sec-card" data-reveal><span class="sec-dot bg-brand-500"></span><h3>HTTPS sempre</h3><p>Todo tráfego cifrado. O app instalado se recusa a falar com servidor sem HTTPS.</p></li>
+          <li class="sec-card" data-reveal><span class="sec-dot bg-sky-500"></span><h3>Login protegido</h3><p>Sessão no navegador por cookie httpOnly; no PDV desktop o token fica cifrado pelo cofre do Windows.</p></li>
+          <li class="sec-card" data-reveal><span class="sec-dot bg-navy-900"></span><h3>Permissões por cargo</h3><p>Cancelamento, desconto e sangria exigem permissão própria. Ninguém concede mais acesso do que tem.</p></li>
+          <li class="sec-card" data-reveal><span class="sec-dot bg-amber-500"></span><h3>Isolamento por loja</h3><p>Cada conta e cada filial só enxergam os próprios dados, com histórico e auditoria de alterações.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ PLANOS ============ -->
+    <section id="planos" class="relative overflow-hidden bg-slate-50 py-24">
+      <div class="relative mx-auto max-w-7xl px-6">
+        <div class="mx-auto mb-14 max-w-3xl text-center">
+          <p class="eyebrow">Planos e preços</p>
+          <h2 class="section-title"><span class="text-ink">Preço justo, sem surpresa.</span> <span class="text-muted">Escolha o plano pelo tamanho da operação. Troque quando quiser.</span></h2>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-3" id="plans"></div>
+
+        <!-- adicionais -->
+        <div class="mt-10 grid gap-5 md:grid-cols-2">
+          <div class="addon" data-reveal>
+            <div><h3 class="font-semibold">Cosmos · assistente de IA <span class="tag">adicional</span></h3><p class="text-sm text-muted">Converse com os dados da loja em qualquer plano. Pacotes de uso sob consulta.</p></div>
+          </div>
+          <div class="addon" data-reveal>
+            <div><h3 class="font-semibold">Analítico de SEO <span class="tag">adicional</span></h3><p class="text-sm text-muted">Palavras-chave e análise das páginas dos seus produtos para vender mais online.</p></div>
+          </div>
+        </div>
+
+        <!-- comparativo -->
+        <div class="mt-16 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm" data-reveal>
+          <table class="w-full min-w-[640px] text-left text-sm">
+            <thead class="bg-slate-50 text-ink">
+              <tr><th class="px-6 py-4 font-semibold">Comparativo</th><th class="px-6 py-4 font-semibold text-sky-600">Básico</th><th class="px-6 py-4 font-semibold text-brand-600">Profissional</th><th class="px-6 py-4 font-semibold text-navy-900">Completo</th></tr>
+            </thead>
+            <tbody id="compare" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMO COMEÇAR ============ -->
+    <section id="comecar" class="bg-white py-24">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="mb-14 max-w-3xl">
+          <p class="eyebrow">Como começar</p>
+          <h2 class="section-title"><span class="text-ink">Do primeiro contato à primeira venda.</span> <span class="text-muted">Sem instalação complicada e com gente de verdade do outro lado.</span></h2>
+        </div>
+        <ol class="grid gap-5 md:grid-cols-3">
+          <li class="step-card" data-reveal>
+            <span class="step-num">1</span>
+            <h3 class="mt-5 text-lg font-semibold">Teste grátis por 7 dias</h3>
+            <p class="mt-2 text-muted">Fale com a gente e receba o acesso. Não pedimos cartão de crédito para testar.</p>
+          </li>
+          <li class="step-card" data-reveal>
+            <span class="step-num">2</span>
+            <h3 class="mt-5 text-lg font-semibold">Configure a sua loja</h3>
+            <p class="mt-2 text-muted">Cadastre produtos, caixas e o certificado digital. A nossa equipe acompanha você pelo WhatsApp.</p>
+          </li>
+          <li class="step-card" data-reveal>
+            <span class="step-num">3</span>
+            <h3 class="mt-5 text-lg font-semibold">Comece a vender</h3>
+            <p class="mt-2 text-muted">Instale o PDV no computador ou use pelo navegador e emita a primeira NFC-e no mesmo dia.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="bg-slate-50 py-24">
+      <div class="mx-auto max-w-3xl px-6">
+        <p class="eyebrow text-center">Perguntas frequentes</p>
+        <h2 class="section-title mb-10 text-center text-ink">Ficou alguma dúvida?</h2>
+        <div class="space-y-3" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ CTA / CONTATO ============ -->
+    <section id="contato" class="cta relative overflow-hidden py-24 text-white">
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2">
+        <div>
+          <h2 class="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">Pronto para colocar o <img src="assets/logo-white.png" alt="Starrp" width="351" height="96" loading="lazy" class="inline-block h-[0.8em] w-auto align-baseline" /> no seu caixa?</h2>
+          <p class="mt-5 max-w-lg text-lg text-white/80">Conte um pouco da sua loja e a nossa equipe monta uma demonstração com o seu tipo de produto, do cadastro à NFC-e.</p>
+          <dl class="contact-details mt-10 grid max-w-lg gap-x-8 gap-y-5 sm:grid-cols-2">
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5521966621486" target="_blank" rel="noopener">+55 21 96662-1486 ›</a></dd></div>
+            <div><dt>E-mail</dt><dd><a href="mailto:stardev.sistemas@gmail.com">stardev.sistemas@gmail.com ›</a></dd></div>
+            <div><dt>Horário</dt><dd>Seg a sex · 9h às 19h (BRT)</dd></div>
+            <div><dt>Atendimento</dt><dd>100% remoto · todo o Brasil</dd></div>
+          </dl>
+        </div>
+        <form id="contact-form" class="rounded-2xl bg-white p-6 text-ink shadow-2xl sm:p-8" novalidate>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <label class="field"><span>Nome</span><input name="nome" required autocomplete="name" /></label>
+            <label class="field"><span>Nome da loja</span><input name="loja" required autocomplete="organization" /></label>
+            <label class="field"><span>WhatsApp</span><input name="whats" required inputmode="tel" autocomplete="tel" maxlength="15" placeholder="(21) 90000-0000" /></label>
+            <label class="field"><span>Plano de interesse</span>
+              <select name="plano"><option>Básico</option><option selected>Profissional</option><option>Completo</option><option>Ainda não sei</option></select>
+            </label>
+            <label class="field sm:col-span-2"><span>Mensagem (opcional)</span><textarea name="msg" rows="3"></textarea></label>
+          </div>
+          <label class="mt-4 flex items-start gap-2 text-sm text-muted"><input type="checkbox" name="lgpd" class="mt-1 h-4 w-4 accent-brand-600" /> <span>Concordo que o Starrp use estes dados só para responder a este contato, conforme a <a href="privacidade.html" class="font-semibold text-brand-600 underline underline-offset-2">Política de Privacidade</a>.</span></label>
+          <button class="btn btn-primary mt-5 w-full" type="submit">Agendar minha demonstração ›</button>
+          <p id="form-msg" class="mt-3 hidden text-center text-sm" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-navy-950 pb-28 pt-14 text-sm text-slate-400">
+    <div class="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-4">
+      <div>
+        <img src="assets/logo-white.png" alt="Starrp" width="351" height="96" loading="lazy" class="h-7 w-auto" />
+        <p class="mt-4 max-w-xs">ERP para comércio e varejo: retaguarda, PDV desktop e app móvel.</p>
+      </div>
+      <div><p class="mb-3 font-semibold text-white">Produto</p><ul class="space-y-2"><li><a class="hover:text-white" href="#produtos">Visão geral</a></li><li><a class="hover:text-white" href="#modulos">Módulos</a></li><li><a class="hover:text-white" href="#planos">Preços</a></li><li><a class="hover:text-white" href="#comecar">Como começar</a></li></ul></div>
+      <div><p class="mb-3 font-semibold text-white">Empresa</p><ul class="space-y-2"><li><a class="hover:text-white" href="#seguranca">Segurança</a></li><li><a class="hover:text-white" href="#faq">Dúvidas</a></li><li><a class="hover:text-white" href="#contato">Contato</a></li><li><a class="hover:text-white" href="privacidade.html">Política de Privacidade</a></li></ul></div>
+      <div><p class="mb-3 font-semibold text-white">Contato</p><ul class="space-y-2"><li><a class="hover:text-white" href="https://wa.me/5521966621486" target="_blank" rel="noopener">WhatsApp +55 21 96662-1486</a></li><li><a class="hover:text-white" href="mailto:stardev.sistemas@gmail.com">stardev.sistemas@gmail.com</a></li><li>Seg a sex · 9h às 19h</li></ul></div>
+    </div>
+    <div class="mx-auto mt-12 flex max-w-7xl flex-col gap-4 border-t border-white/10 px-6 pt-6 text-xs md:flex-row md:items-center md:justify-between">
+      <address class="not-italic leading-relaxed">
+        <strong class="font-semibold text-slate-300">Stardev Ltda</strong> · CNPJ 69.462.583/0001-79<br />
+        Rua Mauricio de Abreu, 786 · CEP 24425-300
+      </address>
+      <span class="flex flex-wrap items-center gap-2">© <span id="year"></span> <img src="assets/logo-white.png" alt="" width="351" height="96" loading="lazy" class="h-3.5 w-auto opacity-80" /> Todos os direitos reservados.</span>
+    </div>
+  </footer>
+
+  <!-- ============ WHATSAPP FLUTUANTE ============ -->
+  <a href="https://wa.me/5521966621486?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20o%20Starrp."
+     class="wpp-float" target="_blank" rel="noopener" aria-label="Fale com a gente no WhatsApp: (21) 96662-1486">
+    <span class="wpp-label">Fale com a gente</span>
+    <span class="wpp-bubble">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path fill="#fff" d="M16.04 3C9 3 3.28 8.7 3.28 15.73c0 2.25.6 4.45 1.72 6.38L3.17 29l7.07-1.85a12.8 12.8 0 0 0 5.8 1.39h.01c7.04 0 12.76-5.7 12.76-12.73C28.8 8.7 23.08 3 16.04 3Zm0 23.37h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.2 1.1 1.12-4.08-.25-.42a10.56 10.56 0 0 1-1.62-5.53c0-5.84 4.77-10.6 10.65-10.6 2.84 0 5.51 1.1 7.52 3.11a10.5 10.5 0 0 1 3.12 7.5c0 5.85-4.78 10.6-10.54 10.6Zm5.83-7.94c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.72.16-.21.32-.82 1.04-1 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.58a9.6 9.6 0 0 1-1.78-2.2c-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.31.32-.52.1-.21.05-.4-.03-.56-.08-.16-.72-1.72-.98-2.36-.26-.62-.52-.53-.72-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.65s1.15 3.07 1.3 3.29c.17.21 2.26 3.44 5.47 4.83.77.33 1.36.52 1.83.67.77.24 1.47.21 2.02.13.62-.09 1.89-.77 2.16-1.52.27-.74.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37Z"/></svg>
+    </span>
+  </a>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
