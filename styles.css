@@ -295,6 +295,72 @@ h1, h2, h3, .stat, .plan .price { font-family: "Sora", "DM Sans", sans-serif; }
 .kw { display: grid; grid-template-columns: minmax(7rem, 9.5rem) 1fr auto; align-items: center; gap: .75rem; }
 .kw-bar { height: .45rem; border-radius: 999px; background: linear-gradient(90deg, #0ea5e9, #2563eb); width: var(--w); }
 
+/* ---------- PDV e vendas ---------- */
+.plat-card {
+  border: 1px solid var(--line); border-radius: 1rem; background: #fff; padding: 1.5rem;
+  box-shadow: 0 18px 45px -38px rgba(10, 26, 58, .45);
+}
+.plat-featured {
+  position: relative; overflow: hidden; padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: linear-gradient(145deg, #fff 55%, #eff6ff);
+}
+.plat-featured::after {
+  content: ""; position: absolute; right: -5rem; bottom: -6rem; height: 16rem; width: 16rem;
+  border-radius: 999px; background: rgba(37, 99, 235, .07); pointer-events: none;
+}
+.plat-icon {
+  display: inline-grid; place-items: center; height: 2.75rem; width: 2.75rem; flex: none; border-radius: .8rem;
+}
+.plat-icon svg { height: 1.5rem; width: 1.5rem; }
+.plat-badge {
+  border-radius: 999px; background: #dbeafe; color: #1d4ed8; padding: .3rem .7rem;
+  font-size: .72rem; font-weight: 700;
+}
+.bento-dark {
+  color: #fff; border-color: rgba(255, 255, 255, .1);
+  background: linear-gradient(145deg, var(--navy), #12264f);
+}
+.offline-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.offline-steps li {
+  position: relative; display: grid; gap: .2rem; min-width: 0; padding-top: 1.35rem;
+  border-top: 2px solid rgba(255, 255, 255, .18);
+}
+.offline-steps li:not(:last-child)::after {
+  content: ""; position: absolute; top: -2px; left: 1rem; right: -.75rem; height: 2px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .08));
+}
+.offline-steps b { font-size: .88rem; }
+.offline-steps small { color: #b6c4dc; font-size: .7rem; line-height: 1.35; }
+.os-dot {
+  position: absolute; top: -.42rem; left: 0; z-index: 1; height: .72rem; width: .72rem;
+  border-radius: 999px; box-shadow: 0 0 0 4px #0f2146;
+}
+.pinpad {
+  width: 8.6rem; flex: none; border-radius: 1rem; background: #172033; padding: .8rem;
+  box-shadow: 0 18px 30px -18px rgba(10, 26, 58, .6); transform: rotate(-2deg);
+}
+.pinpad-screen {
+  display: grid; gap: .15rem; min-height: 5rem; align-content: center; border-radius: .5rem;
+  background: #071426; color: #fff; padding: .65rem; text-align: center;
+}
+.pinpad-screen small { font-size: .55rem; letter-spacing: .04em; }
+.pinpad-screen b { font-size: .92rem; }
+.pinpad-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; margin-top: .65rem; }
+.pinpad-keys i { height: .5rem; border-radius: 999px; background: #526176; }
+.pinpad-keys i:nth-last-child(3) { background: #ef4444; }
+.pinpad-keys i:nth-last-child(2) { background: #f59e0b; }
+.pinpad-keys i:last-child { background: #10b981; }
+.pdv-chip {
+  border: 1px solid #bfdbfe; border-radius: 999px; background: #eff6ff; color: #1e3a8a;
+  padding: .55rem .9rem;
+}
+@media (max-width: 640px) {
+  .offline-steps { grid-template-columns: 1fr; gap: 1rem; }
+  .offline-steps li { padding: .15rem 0 .15rem 1.5rem; border-top: 0; border-left: 2px solid rgba(255, 255, 255, .18); }
+  .offline-steps li:not(:last-child)::after { top: .75rem; bottom: -1rem; left: -2px; right: auto; height: auto; width: 2px; }
+  .os-dot { top: .3rem; left: -.42rem; }
+}
+
 /* ---------- recursos ---------- */
 .feat-card { border-radius: 1rem; background: #fff; border: 1px solid var(--line); padding: 1.6rem; }
 
