@@ -437,7 +437,8 @@ function setupSignupLinks() {
 // Google tag com Consent Mode v2: Analytics e Ads só recebem dados após o aceite.
 function setupAnalytics() {
   const tagId = CONFIG.ga4 || CONFIG.googleAdsId;
-  if (!tagId) return;
+  const hasTagManager = Boolean(window.STARRP_GTM_ID);
+  if (!tagId && !hasTagManager) return;
   const KEY = "starrp-consent-v2";
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -449,6 +450,9 @@ function setupAnalytics() {
   const load = () => {
     if (loaded) return;
     loaded = true;
+    // O contêiner do Tag Manager já é carregado no <head>. O carregador direto
+    // abaixo continua disponível quando os IDs GA4/Ads forem informados no GitHub.
+    if (!tagId) return;
     const s = document.createElement("script");
     s.async = true;
     s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tagId)}`;
