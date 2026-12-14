@@ -827,8 +827,10 @@
               <button id="plans-next" class="plans-carousel-button" type="button" aria-controls="plans-viewport" aria-label="Ver próximos planos">→</button>
             </div>
           </div>
-          <div id="plans-viewport" class="plans-viewport" tabindex="0" aria-label="Planos e preços. Use as setas ou arraste para navegar.">
-            <div id="plans" class="plans-track" role="list" aria-live="polite"></div>
+          <div class="plans-carousel-stage">
+            <div id="plans-viewport" class="plans-viewport" tabindex="0" aria-label="Planos e preços. Use as setas ou deslize para navegar.">
+              <div id="plans" class="plans-track" role="list" aria-live="polite"></div>
+            </div>
           </div>
         </div>
         <p id="plan-status" class="mt-5 text-center text-sm text-muted" role="status">Consultando os planos atuais…</p>
