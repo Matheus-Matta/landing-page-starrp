@@ -212,6 +212,44 @@ h1, h2, h3, .stat, .plan .price { font-family: "Sora", "DM Sans", sans-serif; }
 .yes { color: var(--brand); font-weight: 700; }
 .no { color: #cbd5e1; }
 
+.plans-carousel-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.plans-carousel-controls { display: flex; gap: .55rem; }
+.plans-carousel-button {
+  display: inline-grid; height: 2.65rem; width: 2.65rem; place-items: center; border-radius: 999px;
+  border: 1px solid var(--line); background: #fff; color: var(--navy); font-size: 1.2rem; font-weight: 700;
+  box-shadow: 0 8px 24px -16px rgba(10, 26, 58, .55); transition: border-color .2s, background .2s, transform .2s, opacity .2s;
+}
+.plans-carousel-button:hover:not(:disabled) { transform: translateY(-1px); border-color: #93c5fd; background: #eff6ff; }
+.plans-carousel-button:disabled { cursor: not-allowed; opacity: .35; }
+.plans-viewport {
+  margin-inline: -.25rem; overflow-x: auto; overscroll-behavior-inline: contain; scroll-behavior: smooth;
+  scroll-padding-inline: .25rem; scroll-snap-type: inline mandatory; scrollbar-color: #bfdbfe transparent;
+  scrollbar-width: thin; padding: 1.35rem .25rem 1.25rem;
+}
+.plans-viewport::-webkit-scrollbar { height: .45rem; }
+.plans-viewport::-webkit-scrollbar-track { background: transparent; }
+.plans-viewport::-webkit-scrollbar-thumb { border-radius: 999px; background: #bfdbfe; }
+.plans-track { display: flex; align-items: stretch; gap: 1.5rem; }
+.plans-track .plan { flex: 0 0 calc((100% - 3rem) / 3); min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.plan-custom {
+  border-color: #bfdbfe; background: linear-gradient(160deg, #fff 35%, #eff6ff 100%);
+  box-shadow: inset 0 4px 0 var(--navy);
+}
+.plan-custom-label {
+  position: absolute; right: 1.25rem; top: 1.15rem; border-radius: 999px; padding: .25rem .65rem;
+  background: #dbeafe; color: #1e3a8a; font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+}
+.custom-price { min-height: 2.9rem; font-family: "Sora", "DM Sans", sans-serif; font-size: 1.65rem; font-weight: 800; letter-spacing: -.03em; color: var(--navy); }
+
+@media (max-width: 1023px) {
+  .plans-track .plan { flex-basis: calc((100% - 1.5rem) / 2); }
+}
+@media (max-width: 639px) {
+  .plans-track { gap: 1rem; }
+  .plans-track .plan { flex-basis: calc(100% - 1.5rem); padding: 1.5rem; }
+  .plan-custom-label { position: static; align-self: flex-start; margin-bottom: .9rem; }
+}
+
 /* ---------- FAQ ---------- */
 .faq { border-radius: .9rem; border: 1px solid var(--line); background: #fff; }
 .faq[open] { background: #f8fbff; }

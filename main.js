@@ -41,6 +41,9 @@ const FALLBACK_PLANS = [
   },
 ];
 let PLANS = FALLBACK_PLANS;
+const CUSTOM_PLAN_NAME = "Plano personalizado";
+let syncPlanCarousel = () => {};
+window.addEventListener("resize", () => syncPlanCarousel());
 
 const MODULES = [
   { code: "base", name: "Base: PDV e vendas", c: "#2563eb", plan: "Todos", desc: "PDV, vendas, produtos, clientes e fiscal NFC-e/NF-e." },
@@ -100,8 +103,49 @@ function renderModules() {
     </article>`).join("");
 }
 
+function setupPlanCarousel(total) {
+  const viewport = $("#plans-viewport");
+  const track = $("#plans");
+  const previous = $("#plans-prev");
+  const next = $("#plans-next");
+  const position = $("#plans-position");
+
+  const metrics = () => {
+    const card = track.querySelector(".plan");
+    const gap = parseFloat(getComputedStyle(track).gap) || 0;
+    const step = card ? card.getBoundingClientRect().width + gap : viewport.clientWidth;
+    const visible = Math.max(1, Math.floor((viewport.clientWidth + gap) / step));
+    return { step, visible };
+  };
+  const update = () => {
+    const { step, visible } = metrics();
+    const maximum = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    const first = Math.min(total, Math.round(viewport.scrollLeft / step) + 1);
+    const last = Math.min(total, first + visible - 1);
+    previous.disabled = viewport.scrollLeft <= 4;
+    next.disabled = viewport.scrollLeft >= maximum - 4;
+    position.textContent = first === last ? `${first} de ${total} planos` : `${first}–${last} de ${total} planos`;
+  };
+  const move = (direction) => {
+    const { step } = metrics();
+    viewport.scrollBy({ left: direction * step, behavior: reduced ? "auto" : "smooth" });
+  };
+
+  previous.onclick = () => move(-1);
+  next.onclick = () => move(1);
+  viewport.onkeydown = (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    move(event.key === "ArrowLeft" ? -1 : 1);
+  };
+  viewport.onscroll = () => requestAnimationFrame(update);
+  viewport.scrollLeft = 0;
+  syncPlanCarousel = update;
+  requestAnimationFrame(update);
+}
+
 function renderPlans() {
-  $("#plans").innerHTML = PLANS.map((p) => {
+  const planCards = PLANS.map((p) => {
     const price = Number(p.monthly_price);
     const [reais, cents] = price.toFixed(2).split(".");
     const limits = [
@@ -109,7 +153,7 @@ function renderPlans() {
       [p.limits.terminals, "PDV", "PDVs"],
     ].map(([value, one, many]) => value === 0 ? `<b>${many} ilimitados</b>` : `<b>${value}</b> ${value === 1 ? one : many}`);
     return `
-    <article class="plan shown ${p.featured ? "featured" : ""}" style="--c:${p.color}" data-reveal>
+    <article class="plan shown ${p.featured ? "featured" : ""}" style="--c:${p.color}" role="listitem" data-reveal>
       ${p.featured ? '<span class="badge">Mais escolhido</span>' : ""}
       <h3 class="text-xl font-semibold" style="color:${p.color}">${escapeHtml(p.name)}</h3>
       <p class="mt-2 min-h-[3rem] text-sm text-muted">${escapeHtml(p.description)}</p>
@@ -129,6 +173,23 @@ function renderPlans() {
       </ul>
     </article>`;
   }).join("");
+  const customCard = `
+    <article class="plan plan-custom shown" style="--c:#0a1a3a" role="listitem" data-reveal>
+      <span class="plan-custom-label">Sob medida</span>
+      <h3 class="text-xl font-semibold text-navy-900">${CUSTOM_PLAN_NAME}</h3>
+      <p class="mt-2 min-h-[3rem] text-sm text-muted">Para redes, franquias ou operações que precisam de limites, módulos e implantação sob medida.</p>
+      <p class="custom-price mt-6">Valor personalizado</p>
+      <a id="custom-plan-cta" href="#contato" class="btn btn-outline mt-6 w-full">Falar com um especialista ›</a>
+      <p class="mt-2 text-center text-xs text-muted">Receba uma proposta adequada à sua operação</p>
+      <p class="plan-sep">Construído para você</p>
+      <ul class="flex-1 space-y-3 text-sm">
+        <li><span>Quantidade de lojas, usuários e PDVs sob medida</span></li>
+        <li><span>Seleção personalizada de módulos e integrações</span></li>
+        <li><span>Implantação e treinamento planejados com a equipe</span></li>
+        <li><span>Condições comerciais para o tamanho da operação</span></li>
+      </ul>
+    </article>`;
+  $("#plans").innerHTML = planCards + customCard;
 
   document.querySelectorAll("[data-plan-code]").forEach((link) => link.addEventListener("click", () => {
     const plan = PLANS.find((p) => p.code === link.dataset.planCode);
@@ -137,7 +198,12 @@ function renderPlans() {
   }));
 
   const select = $("#contact-form select[name=plano]");
-  select.innerHTML = `${PLANS.map((p) => `<option${p.featured ? " selected" : ""}>${escapeHtml(p.name)}</option>`).join("")}<option>Ainda não sei</option>`;
+  select.innerHTML = `${PLANS.map((p) => `<option${p.featured ? " selected" : ""}>${escapeHtml(p.name)}</option>`).join("")}<option>${CUSTOM_PLAN_NAME}</option><option>Ainda não sei</option>`;
+  $("#custom-plan-cta").addEventListener("click", () => {
+    select.value = CUSTOM_PLAN_NAME;
+    trackEvent("select_content", { content_type: "custom_plan", item_id: "personalizado" });
+  });
+  setupPlanCarousel(PLANS.length + 1);
 }
 
 function renderCompare() {
@@ -369,12 +435,13 @@ function setupForm() {
       return;
     }
     const plan = PLANS.find((item) => item.name === data.plano);
+    const planCode = plan?.code || (data.plano === CUSTOM_PLAN_NAME ? "personalizado" : "");
     const params = new URLSearchParams(location.search);
     const extra = Object.fromEntries(["utm_content", "utm_term", "gclid", "wbraid", "gbraid"]
       .flatMap((key) => params.get(key) ? [[key, params.get(key)]] : []));
     const payload = {
       kind: "lead", form: "demonstracao", name: String(data.nome).trim(), email: String(data.email || "").trim(),
-      phone: String(data.whats).trim(), company: String(data.loja).trim(), plan: plan?.code || "",
+      phone: String(data.whats).trim(), company: String(data.loja).trim(), plan: planCode,
       message: String(data.msg || "").trim(), consent: true, page_url: location.href,
       utm_source: params.get("utm_source") || "", utm_medium: params.get("utm_medium") || "",
       utm_campaign: params.get("utm_campaign") || "", extra, website: String(data.website || ""),
@@ -385,7 +452,7 @@ function setupForm() {
     button.textContent = "Enviando…";
     try {
       await postLead(payload);
-      trackEvent("generate_lead", { currency: "BRL", value: 1, method: "site_form", plan: plan?.code || "unknown" });
+      trackEvent("generate_lead", { currency: "BRL", value: 1, method: "site_form", plan: planCode || "unknown" });
       trackAdsConversion();
       msg.className = "mt-3 text-center text-sm text-emerald-600";
       msg.innerHTML = `Recebemos seus dados. <a class="font-semibold underline" href="${escapeHtml(url)}" target="_blank" rel="noopener">Continuar no WhatsApp ›</a>`;

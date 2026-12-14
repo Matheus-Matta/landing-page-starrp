@@ -819,7 +819,18 @@
           <h2 class="section-title"><span class="text-ink">Preço justo, sem surpresa.</span> <span class="text-muted">Escolha o plano pelo tamanho da operação. Troque quando quiser.</span></h2>
         </div>
 
-        <div class="grid gap-6 lg:grid-cols-3" id="plans" aria-live="polite"></div>
+        <div class="plans-carousel" data-plans-carousel>
+          <div class="plans-carousel-bar">
+            <p id="plans-position" class="text-sm font-medium text-muted" aria-live="polite">Planos disponíveis</p>
+            <div class="plans-carousel-controls" role="group" aria-label="Navegação dos planos">
+              <button id="plans-prev" class="plans-carousel-button" type="button" aria-controls="plans-viewport" aria-label="Ver planos anteriores">←</button>
+              <button id="plans-next" class="plans-carousel-button" type="button" aria-controls="plans-viewport" aria-label="Ver próximos planos">→</button>
+            </div>
+          </div>
+          <div id="plans-viewport" class="plans-viewport" tabindex="0" aria-label="Planos e preços. Use as setas ou arraste para navegar.">
+            <div id="plans" class="plans-track" role="list" aria-live="polite"></div>
+          </div>
+        </div>
         <p id="plan-status" class="mt-5 text-center text-sm text-muted" role="status">Consultando os planos atuais…</p>
 
         <!-- comparativo -->
