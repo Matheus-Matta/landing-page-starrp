@@ -1,80 +1,92 @@
 // Landing do Starrp: JS puro, sem dependências.
 
-// ===== Configuração: troque aqui =====
+// ===== Configuração pública (gerada de .env em config.js) =====
+const PUBLIC_ENV = window.STARRP_ENV || {};
+const cleanUrl = (value, fallback) => String(value || fallback).replace(/\/+$/, "");
+// Chave pública da landing: a segurança da API é feita pela origem autorizada e pelo rate limit.
+const PUBLIC_API_TOKEN = "pk_UqWOPEnWGNI8WAjccmbq779zq3NgQR1X";
 const CONFIG = {
-  // Número do WhatsApp de vendas, só dígitos com DDI e DDD (ex.: "5511999999999").
-  // Vazio: o formulário abre o WhatsApp para o visitante escolher o contato.
   whatsapp: "5521966621486",
-  // ID do Google Analytics 4 (ex.: "G-XXXXXXX"). Vazio: nenhuma medição e nenhum aviso de cookies.
-  // Preenchido: o visitante vê o aviso e só é medido se aceitar (LGPD).
-  ga4: "",
+  apiBase: cleanUrl(PUBLIC_ENV.API_URL, "https://rp-api.star.dev.br"),
+  appBase: cleanUrl(PUBLIC_ENV.APP_URL, "https://rp.star.dev.br"),
+  publicApiToken: String(PUBLIC_ENV.PUBLIC_API_TOKEN || PUBLIC_API_TOKEN).trim(),
+  ga4: String(PUBLIC_ENV.GA4_ID || "").trim(),
+  googleAdsId: String(PUBLIC_ENV.GOOGLE_ADS_ID || "").trim(),
+  googleAdsConversionLabel: String(PUBLIC_ENV.GOOGLE_ADS_CONVERSION_LABEL || "").trim(),
 };
 
-// ===== Dados (planos e módulos vêm do cadastro do Starrp: models/platform.py) =====
-const PLANS = [
+// Fallback coerente com o cadastro padrão do Starrp. Com a chave, a API substitui estes dados.
+const PLAN_COLORS = ["#0284c7", "#2563eb", "#0a1a3a", "#7c3aed"];
+const FALLBACK_PLANS = [
   {
-    name: "Básico", price: 149.9, color: "#0284c7",
-    desc: "Para a loja que quer sair do caderno e emitir nota no caixa.",
-    limits: ["<b>1</b> loja", "<b>5</b> usuários", "<b>2</b> caixas (terminais)"],
-    items: ["PDV desktop, web e app móvel", "Vendas, produtos e clientes", "NFC-e e NF-e", "Venda offline com contingência"],
+    code: "basico", name: "Básico", monthly_price: 119.9, color: PLAN_COLORS[0], trial_days: 7,
+    description: "Para começar: venda, nota, estoque, financeiro e tarefas em um só lugar.",
+    limits: { stores: 1, users: 3, terminals: 1, products: 2000, customers: 0 },
+    features: ["PDV com NFC-e e NF-e", "Estoque e compras", "Financeiro e caixa", "Tarefas da equipe"],
+    modules: ["stock", "finance", "boards"],
   },
   {
-    name: "Profissional", price: 349.9, color: "#2563eb", featured: true,
-    desc: "Para quem tem filiais e precisa de estoque e financeiro de verdade.",
-    limits: ["Até <b>3</b> lojas", "<b>15</b> usuários", "<b>6</b> caixas (terminais)"],
-    items: ["Tudo do Básico", "Estoque e compras", "Financeiro, contas e DRE", "Relatórios por loja e da rede"],
+    code: "profissional", name: "Profissional", monthly_price: 249.9, color: PLAN_COLORS[1], featured: true, trial_days: 7,
+    description: "Para crescer com IA, serviços, orçamentos, RH e até 3 lojas.",
+    limits: { stores: 3, users: 10, terminals: 5, products: 0, customers: 0 },
+    features: ["Tudo do Básico", "Cosmos, a assistente de IA", "Orçamentos e ordens de serviço", "RH, férias e recrutamento", "NF-e de entrada e patrimônio"],
+    modules: ["stock", "finance", "boards", "cosmos", "proposals", "service_orders", "inbound_nfe", "hr", "assets"],
   },
   {
-    name: "Completo", price: 799.9, color: "#0a1a3a",
-    desc: "Para a rede que quer tudo ligado, sem limite de lojas.",
-    limits: ["Lojas <b>ilimitadas</b>", "Usuários <b>ilimitados</b>", "Caixas <b>ilimitados</b>"],
-    items: ["Tudo do Profissional", "NF-e de entrada (DF-e)", "Patrimônio", "Servidor local (loja offline)", "Precificação: preço × mercado"],
+    code: "business", name: "Business", monthly_price: 599.9, color: PLAN_COLORS[2], trial_days: 7,
+    description: "Para redes: operação sem limites, loja offline e inteligência de preço e SEO.",
+    limits: { stores: 0, users: 0, terminals: 0, products: 0, customers: 0 },
+    features: ["Tudo do Profissional", "Lojas, PDVs e usuários sem limite", "Precificação × mercado", "Analítico de SEO", "Servidor local para loja offline"],
+    modules: ["stock", "finance", "boards", "cosmos", "proposals", "service_orders", "inbound_nfe", "hr", "assets", "pricing", "seo", "sync"],
   },
 ];
+let PLANS = FALLBACK_PLANS;
 
 const MODULES = [
-  { name: "Base: PDV e vendas", c: "#2563eb", plan: "Todos os planos", desc: "PDV, vendas, produtos, clientes e fiscal NFC-e/NF-e. O coração do sistema." },
-  { name: "Estoque e compras", c: "#0284c7", plan: "Profissional", desc: "Movimentações, inventário, lotes, pedidos de compra e etiquetas." },
-  { name: "Financeiro", c: "#1d4ed8", plan: "Profissional", desc: "Contas a pagar e receber, fluxo de caixa, recorrências e DRE." },
-  { name: "NF-e de entrada (DF-e)", c: "#0891b2", plan: "Completo", desc: "Notas dos fornecedores chegam sozinhas e viram entrada no estoque." },
-  { name: "Patrimônio", c: "#0a1a3a", plan: "Completo", desc: "Controle dos bens da empresa: equipamentos, móveis e veículos." },
-  { name: "Servidor local", c: "#3b82f6", plan: "Completo", desc: "A loja segue vendendo mesmo sem internet e sincroniza quando voltar." },
-  { name: "Precificação", c: "#f59e0b", plan: "Completo", desc: "Compare seus preços com o mercado e ajuste com margem mínima garantida." },
-  { name: "Analítico de SEO", c: "#0e7490", plan: "Adicional", desc: "Palavras-chave e análise das páginas de produto para aparecer no Google." },
-  { name: "Cosmos (IA)", c: "#1e3a8a", plan: "Adicional", desc: "Assistente de IA que conversa com os dados da sua loja em português." },
-];
-
-// [linha, básico, profissional, completo] — true/false ou texto
-const COMPARE = [
-  ["Preço mensal", "R$ 149,90", "R$ 349,90", "R$ 799,90"],
-  ["Lojas", "1", "3", "Ilimitadas"],
-  ["Usuários", "5", "15", "Ilimitados"],
-  ["Caixas (terminais)", "2", "6", "Ilimitados"],
-  ["PDV desktop, web e app", true, true, true],
-  ["NFC-e e NF-e", true, true, true],
-  ["Estoque e compras", false, true, true],
-  ["Financeiro e DRE", false, true, true],
-  ["NF-e de entrada (DF-e)", false, false, true],
-  ["Patrimônio", false, false, true],
-  ["Servidor local (loja offline)", false, false, true],
-  ["Precificação × mercado", false, false, true],
-  ["Cosmos IA e SEO", "Adicional", "Adicional", "Adicional"],
+  { code: "base", name: "Base: PDV e vendas", c: "#2563eb", plan: "Todos", desc: "PDV, vendas, produtos, clientes e fiscal NFC-e/NF-e." },
+  { code: "stock", name: "Estoque e compras", c: "#0284c7", plan: "Básico", desc: "Movimentações, inventário, lotes, compras, WMS e etiquetas." },
+  { code: "finance", name: "Financeiro", c: "#1d4ed8", plan: "Básico", desc: "Caixa, contas a pagar e receber, recorrências, cobranças e DRE." },
+  { code: "boards", name: "Tarefas e agenda", c: "#7c3aed", plan: "Básico", desc: "Quadros kanban, responsáveis, comentários, prazos e agenda da equipe." },
+  { code: "cosmos", name: "Cosmos (IA)", c: "#1e3a8a", plan: "Profissional", desc: "Assistente de IA que conversa com os dados e executa tarefas supervisionadas." },
+  { code: "proposals", name: "Orçamentos", c: "#0f766e", plan: "Profissional", desc: "Propostas com link, senha, aceite do cliente e geração de cobrança." },
+  { code: "service_orders", name: "Ordens de serviço", c: "#c2410c", plan: "Profissional", desc: "Assistência técnica, oficina e manutenção ligadas à venda e ao estoque." },
+  { code: "hr", name: "RH e recrutamento", c: "#be185d", plan: "Profissional", desc: "Funcionários, cargos, salários, férias, ausências, vagas e candidaturas." },
+  { code: "inbound_nfe", name: "NF-e de entrada (DF-e)", c: "#0891b2", plan: "Profissional", desc: "Notas de fornecedores chegam e viram entrada conferida no estoque." },
+  { code: "assets", name: "Patrimônio", c: "#334155", plan: "Profissional", desc: "Controle de equipamentos, móveis, veículos, movimentações e baixas." },
+  { code: "pricing", name: "Precificação", c: "#f59e0b", plan: "Business", desc: "Compare o preço com o mercado sem abrir mão da margem mínima." },
+  { code: "seo", name: "Analítico de SEO", c: "#0e7490", plan: "Business", desc: "Palavras-chave e qualidade das páginas de produto para vender online." },
+  { code: "sync", name: "Servidor local", c: "#3b82f6", plan: "Business", desc: "A loja inteira segue operando sem internet e sincroniza quando voltar." },
 ];
 
 const FAQ = [
-  ["O caixa para se a internet cair?", "Não. O PDV desktop continua vendendo offline, emite NFC-e em contingência e envia tudo ao servidor quando a conexão volta. No plano Completo, o servidor local mantém a loja inteira funcionando sem internet."],
+  ["O caixa para se a internet cair?", "Não. O PDV desktop continua vendendo offline, emite NFC-e em contingência e envia tudo ao servidor quando a conexão volta. No plano Business, o servidor local mantém a loja inteira funcionando sem internet."],
   ["Em quais aparelhos o Starrp funciona?", "A retaguarda e o PDV web rodam no navegador. O PDV desktop tem instalador para Windows e versão para Linux. O app móvel está disponível para Android e iOS."],
   ["Posso trocar de plano depois?", "Sim. Você pode subir ou descer de plano quando quiser; os módulos são liberados na hora, sem reinstalar nada."],
   ["Preciso de certificado digital para emitir nota?", "Sim, para NFC-e e NF-e é preciso o certificado A1 da empresa e o CSC da SEFAZ. Nossa equipe ajuda a configurar na implantação."],
   ["Tenho várias lojas. Cada uma vê só os próprios dados?", "Sim. Produtos, clientes e fornecedores podem ser compartilhados pela rede, enquanto vendas, caixa, estoque e financeiro ficam isolados por loja. Cada usuário acessa só as lojas liberadas para ele."],
   ["Como funciona o precificador da concorrência?", "O Starrp pesquisa o preço dos seus produtos no mercado de hora em hora, confere se cada oferta é mesmo o seu produto e compara com a mediana. Quando vale ajustar, ele sugere um preço que nunca fica abaixo do seu custo mais a margem mínima, e você aprova ou recusa."],
-  ["O que é a Cosmos?", "É o assistente de IA do Starrp. Você pergunta em português sobre vendas, estoque e clientes, e ela responde com base nos dados da sua conta. É contratada à parte, em qualquer plano."],
+  ["O que é a Cosmos?", "É a assistente de IA do Starrp. Você pergunta em português sobre vendas, estoque e clientes, e ela responde com base nos dados da sua conta. Também executa tarefas supervisionadas e está incluída nos planos que a exibem."],
+  ["O Starrp também cuida de serviços e da equipe?", "Sim. Há orçamentos com aceite, ordens de serviço, tarefas em quadros, agenda e RH com férias, ausências, recrutamento e página pública de vagas, conforme o plano."],
 ];
 
 // ===== Utilitários =====
 const $ = (s, el = document) => el.querySelector(s);
 const brl = (v, digits = 2) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: digits, maximumFractionDigits: digits });
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const escapeHtml = (value) => String(value ?? "").replace(/[&<>'"]/g, (char) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;",
+}[char]));
+const CAMPAIGN_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "wbraid", "gbraid"];
+
+function signupUrl(planCode = "") {
+  const url = new URL("/cadastro", `${CONFIG.appBase}/`);
+  if (planCode) url.searchParams.set("plano", planCode);
+  const current = new URLSearchParams(location.search);
+  CAMPAIGN_KEYS.forEach((key) => {
+    if (current.get(key)) url.searchParams.set(key, current.get(key));
+  });
+  return url.toString();
+}
 
 // ===== Render =====
 function renderModules() {
@@ -90,38 +102,113 @@ function renderModules() {
 
 function renderPlans() {
   $("#plans").innerHTML = PLANS.map((p) => {
-    const [reais, cents] = p.price.toFixed(2).split(".");
+    const price = Number(p.monthly_price);
+    const [reais, cents] = price.toFixed(2).split(".");
+    const limits = [
+      [p.limits.stores, "loja", "lojas"], [p.limits.users, "usuário", "usuários"],
+      [p.limits.terminals, "PDV", "PDVs"],
+    ].map(([value, one, many]) => value === 0 ? `<b>${many} ilimitados</b>` : `<b>${value}</b> ${value === 1 ? one : many}`);
     return `
-    <article class="plan ${p.featured ? "featured" : ""}" style="--c:${p.color}" data-reveal>
+    <article class="plan shown ${p.featured ? "featured" : ""}" style="--c:${p.color}" data-reveal>
       ${p.featured ? '<span class="badge">Mais escolhido</span>' : ""}
-      <h3 class="text-xl font-semibold" style="color:${p.color}">${p.name}</h3>
-      <p class="mt-2 min-h-[3rem] text-sm text-muted">${p.desc}</p>
+      <h3 class="text-xl font-semibold" style="color:${p.color}">${escapeHtml(p.name)}</h3>
+      <p class="mt-2 min-h-[3rem] text-sm text-muted">${escapeHtml(p.description)}</p>
       <p class="mt-6 flex items-baseline gap-1">
         <span class="text-lg font-semibold text-muted">R$</span>
         <span class="price">${reais}</span><span class="text-xl font-bold">,${cents}</span>
         <span class="ml-1 text-sm text-muted">/mês</span>
       </p>
-      <a href="#contato" data-plan="${p.name}" class="btn ${p.featured ? "btn-primary" : "btn-outline"} mt-6 w-full">
-        Assinar o ${p.name} ›
+      <a href="${escapeHtml(signupUrl(p.code))}" data-plan-code="${escapeHtml(p.code)}" data-plan-name="${escapeHtml(p.name)}" class="btn ${p.featured ? "btn-primary" : "btn-outline"} mt-6 w-full">
+        Começar teste grátis ›
       </a>
-      <p class="mt-2 text-center text-xs text-muted">7 dias grátis, sem cartão de crédito</p>
+      <p class="mt-2 text-center text-xs text-muted">${p.trial_days > 0 ? `${p.trial_days} dias grátis, sem cartão de crédito` : "Contratação sem período de teste"}</p>
       <p class="plan-sep">O que inclui</p>
       <ul class="flex-1 space-y-3 text-sm">
-        ${p.limits.map((l) => `<li class="plan-limit"><span>${l}</span></li>`).join("")}
-        ${p.items.map((i) => `<li><span>${i}</span></li>`).join("")}
+        ${limits.map((l) => `<li class="plan-limit"><span>${l}</span></li>`).join("")}
+        ${p.features.map((i) => `<li><span>${escapeHtml(i)}</span></li>`).join("")}
       </ul>
     </article>`;
   }).join("");
 
-  // Escolher um plano já seleciona no formulário.
-  document.querySelectorAll("[data-plan]").forEach((a) =>
-    a.addEventListener("click", () => { $("#contact-form select[name=plano]").value = a.dataset.plan; }));
+  document.querySelectorAll("[data-plan-code]").forEach((link) => link.addEventListener("click", () => {
+    const plan = PLANS.find((p) => p.code === link.dataset.planCode);
+    trackEvent("begin_checkout", { currency: "BRL", value: Number(plan?.monthly_price || 0),
+      items: [{ item_id: link.dataset.planCode, item_name: link.dataset.planName }] });
+  }));
+
+  const select = $("#contact-form select[name=plano]");
+  select.innerHTML = `${PLANS.map((p) => `<option${p.featured ? " selected" : ""}>${escapeHtml(p.name)}</option>`).join("")}<option>Ainda não sei</option>`;
 }
 
 function renderCompare() {
   const cell = (v) => v === true ? '<span class="yes">✓</span>' : v === false ? '<span class="no">—</span>' : v;
-  $("#compare").innerHTML = COMPARE.map(([label, ...vals]) =>
-    `<tr class="hover:bg-slate-50"><td class="px-6 py-3 font-medium">${label}</td>${vals.map((v) => `<td class="px-6 py-3">${cell(v)}</td>`).join("")}</tr>`).join("");
+  $("#compare-head").innerHTML = `<th class="px-6 py-4 font-semibold">Comparativo</th>${PLANS.map((p) =>
+    `<th class="px-6 py-4 font-semibold" style="color:${p.color}">${escapeHtml(p.name)}</th>`).join("")}`;
+  const limit = (value, singular, plural) => value === 0 ? "Ilimitados" : `${value} ${value === 1 ? singular : plural}`;
+  const rows = [
+    ["Preço mensal", ...PLANS.map((p) => brl(Number(p.monthly_price)))],
+    ["Lojas", ...PLANS.map((p) => limit(p.limits.stores, "loja", "lojas"))],
+    ["Usuários", ...PLANS.map((p) => limit(p.limits.users, "usuário", "usuários"))],
+    ["PDVs", ...PLANS.map((p) => limit(p.limits.terminals, "PDV", "PDVs"))],
+    ...MODULES.map((module) => [module.name, ...PLANS.map((p) => module.code === "base" || p.modules.includes(module.code))]),
+  ];
+  $("#compare").innerHTML = rows.map(([label, ...vals]) =>
+    `<tr class="hover:bg-slate-50"><td class="px-6 py-3 font-medium">${escapeHtml(label)}</td>${vals.map((v) => `<td class="px-6 py-3">${cell(v)}</td>`).join("")}</tr>`).join("");
+}
+
+function updatePlanSeo() {
+  const prices = PLANS.map((p) => Number(p.monthly_price)).filter(Number.isFinite);
+  if (!prices.length) return;
+  $("#hero-price").textContent = brl(Math.min(...prices));
+  try {
+    const schema = JSON.parse($("#product-schema").textContent);
+    const software = schema["@graph"].find((item) => item["@type"] === "SoftwareApplication");
+    software.offers.lowPrice = Math.min(...prices).toFixed(2);
+    software.offers.highPrice = Math.max(...prices).toFixed(2);
+    software.offers.offerCount = String(PLANS.length);
+    $("#product-schema").textContent = JSON.stringify(schema);
+  } catch (_) { /* O schema estático continua válido. */ }
+}
+
+function renderPlanArea() {
+  renderPlans();
+  renderCompare();
+  updatePlanSeo();
+}
+
+async function loadPlans() {
+  const status = $("#plan-status");
+  if (!CONFIG.publicApiToken) {
+    status.textContent = "Valores de referência. Consulte as condições atuais ao iniciar o cadastro.";
+    return;
+  }
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(`${CONFIG.apiBase}/api/v1/public/plans/`, {
+      headers: { "X-Public-Key": CONFIG.publicApiToken }, signal: controller.signal,
+    });
+    if (!response.ok) throw new Error(`API ${response.status}`);
+    const data = await response.json();
+    if (!Array.isArray(data.plans) || !data.plans.length) throw new Error("Nenhum plano público");
+    PLANS = data.plans.map((p, index) => ({
+      code: String(p.code || `plano-${index + 1}`), name: String(p.name || "Plano"),
+      description: String(p.description || ""), features: Array.isArray(p.features) ? p.features.map(String) : [],
+      monthly_price: Number(p.monthly_price), trial_days: Number(p.trial_days || 0), featured: Boolean(p.featured),
+      limits: { stores: Number(p.limits?.stores || 0), users: Number(p.limits?.users || 0),
+        terminals: Number(p.limits?.terminals || 0), products: Number(p.limits?.products || 0), customers: Number(p.limits?.customers || 0) },
+      modules: Array.isArray(p.modules) ? p.modules.map((m) => String(m.code)) : [],
+      color: PLAN_COLORS[index % PLAN_COLORS.length],
+    })).filter((p) => Number.isFinite(p.monthly_price));
+    if (!PLANS.length) throw new Error("Preços inválidos");
+    renderPlanArea();
+    status.textContent = "Planos e valores atualizados diretamente pelo Starrp.";
+  } catch (error) {
+    console.warn("Não foi possível atualizar os planos; usando os valores de referência.", error);
+    status.textContent = "Não foi possível consultar os planos agora. Exibindo valores de referência.";
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 function faqSchema() {
@@ -229,9 +316,34 @@ function setupMenu() {
   }));
 }
 
+function apiErrorMessage(data) {
+  if (typeof data?.detail === "string") return data.detail;
+  const labels = { name: "Nome", email: "E-mail", phone: "WhatsApp", company: "Loja", plan: "Plano", message: "Mensagem" };
+  for (const [field, value] of Object.entries(data || {})) {
+    const text = Array.isArray(value) ? value[0] : value;
+    if (typeof text === "string") return `${labels[field] || field}: ${text}`;
+  }
+  return "Não foi possível enviar seus dados.";
+}
+
+async function postLead(payload) {
+  if (!CONFIG.publicApiToken) throw new Error("A integração de contato ainda não está configurada.");
+  const response = await fetch(`${CONFIG.apiBase}/api/v1/public/leads/`, {
+    method: "POST",
+    headers: { "X-Public-Key": CONFIG.publicApiToken, "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}));
+    const error = new Error(apiErrorMessage(data));
+    error.status = response.status;
+    throw error;
+  }
+}
+
 function setupForm() {
-  const form = $("#contact-form"), msg = $("#form-msg");
-  form.addEventListener("submit", (e) => {
+  const form = $("#contact-form"), msg = $("#form-msg"), button = form.querySelector('button[type="submit"]');
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form));
     let ok = true;
@@ -241,6 +353,9 @@ function setupForm() {
       input.classList.toggle("invalid", bad);
       if (bad) ok = false;
     });
+    const emailInvalid = Boolean(data.email) && !form.elements.email.validity.valid;
+    form.elements.email.classList.toggle("invalid", emailInvalid);
+    if (emailInvalid) ok = false;
     const lgpd = form.elements.lgpd.checked;
     msg.classList.remove("hidden");
     if (ok && !lgpd) {
@@ -250,15 +365,42 @@ function setupForm() {
     }
     if (!ok) {
       msg.className = "mt-3 text-center text-sm text-red-600";
-      msg.textContent = "Preencha nome, loja e um WhatsApp com DDD.";
+      msg.textContent = emailInvalid ? "Confira o endereço de e-mail." : "Preencha nome, loja e um WhatsApp com DDD.";
       return;
     }
-    const text = `Olá! Quero uma demonstração do Starrp.\nNome: ${data.nome}\nLoja: ${data.loja}\nWhatsApp: ${data.whats}\nPlano: ${data.plano}${data.msg ? `\nMensagem: ${data.msg}` : ""}`;
+    const plan = PLANS.find((item) => item.name === data.plano);
+    const params = new URLSearchParams(location.search);
+    const extra = Object.fromEntries(["utm_content", "utm_term", "gclid", "wbraid", "gbraid"]
+      .flatMap((key) => params.get(key) ? [[key, params.get(key)]] : []));
+    const payload = {
+      kind: "lead", form: "demonstracao", name: String(data.nome).trim(), email: String(data.email || "").trim(),
+      phone: String(data.whats).trim(), company: String(data.loja).trim(), plan: plan?.code || "",
+      message: String(data.msg || "").trim(), consent: true, page_url: location.href,
+      utm_source: params.get("utm_source") || "", utm_medium: params.get("utm_medium") || "",
+      utm_campaign: params.get("utm_campaign") || "", extra, website: String(data.website || ""),
+    };
+    const text = `Olá! Quero uma demonstração do Starrp.\nNome: ${data.nome}\nLoja: ${data.loja}\nWhatsApp: ${data.whats}${data.email ? `\nE-mail: ${data.email}` : ""}\nPlano: ${data.plano}${data.msg ? `\nMensagem: ${data.msg}` : ""}`;
     const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
-    window.open(url, "_blank", "noopener");
-    msg.className = "mt-3 text-center text-sm text-emerald-600";
-    msg.textContent = "Abrimos o WhatsApp com a sua mensagem. É só enviar!";
-    form.reset();
+    button.disabled = true;
+    button.textContent = "Enviando…";
+    try {
+      await postLead(payload);
+      trackEvent("generate_lead", { currency: "BRL", value: 1, method: "site_form", plan: plan?.code || "unknown" });
+      trackAdsConversion();
+      msg.className = "mt-3 text-center text-sm text-emerald-600";
+      msg.innerHTML = `Recebemos seus dados. <a class="font-semibold underline" href="${escapeHtml(url)}" target="_blank" rel="noopener">Continuar no WhatsApp ›</a>`;
+      form.reset();
+    } catch (error) {
+      msg.className = "mt-3 text-center text-sm text-red-600";
+      if (error.status === 400) {
+        msg.textContent = error.message;
+      } else {
+        msg.innerHTML = `Não conseguimos registrar automaticamente. <a class="font-semibold underline" href="${escapeHtml(url)}" target="_blank" rel="noopener">Envie pelo WhatsApp ›</a>`;
+      }
+    } finally {
+      button.disabled = false;
+      button.textContent = "Agendar minha demonstração ›";
+    }
   });
 }
 
@@ -273,47 +415,86 @@ function maskPhone(input) {
   });
 }
 
-// Google Analytics só com o ID configurado e depois do "aceitar" (LGPD).
+function trackEvent(name, params = {}) {
+  if (localStorage.getItem("starrp-consent-v2") !== "ok" || typeof window.gtag !== "function") return;
+  window.gtag("event", name, params);
+}
+
+function trackAdsConversion() {
+  if (!CONFIG.googleAdsId || !CONFIG.googleAdsConversionLabel) return;
+  trackEvent("conversion", { send_to: `${CONFIG.googleAdsId}/${CONFIG.googleAdsConversionLabel}` });
+}
+
+function setupSignupLinks() {
+  document.querySelectorAll("[data-signup-link]").forEach((link) => {
+    link.href = signupUrl();
+    link.addEventListener("click", () => trackEvent("select_content", {
+      content_type: "signup_cta", item_id: link.dataset.analytics || "signup",
+    }));
+  });
+}
+
+// Google tag com Consent Mode v2: Analytics e Ads só recebem dados após o aceite.
 function setupAnalytics() {
-  if (!CONFIG.ga4) return;
-  const KEY = "starrp-cookies";
+  const tagId = CONFIG.ga4 || CONFIG.googleAdsId;
+  if (!tagId) return;
+  const KEY = "starrp-consent-v2";
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag("consent", "default", {
+    analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+    wait_for_update: 500,
+  });
+  let loaded = false;
   const load = () => {
+    if (loaded) return;
+    loaded = true;
     const s = document.createElement("script");
     s.async = true;
-    s.src = `https://www.googletagmanager.com/gtag/js?id=${CONFIG.ga4}`;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tagId)}`;
     document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
-    window.gtag("config", CONFIG.ga4);
+    if (CONFIG.ga4) window.gtag("config", CONFIG.ga4, { anonymize_ip: true });
+    if (CONFIG.googleAdsId) window.gtag("config", CONFIG.googleAdsId);
   };
   const choice = localStorage.getItem(KEY);
-  if (choice === "ok") return load();
+  if (choice === "ok") {
+    window.gtag("consent", "update", {
+      analytics_storage: "granted", ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted",
+    });
+    return load();
+  }
   if (choice === "no") return;
   const bar = document.createElement("div");
   bar.className = "cookie-bar";
   bar.setAttribute("role", "dialog");
   bar.setAttribute("aria-label", "Aviso de cookies");
-  bar.innerHTML = `<p>Usamos cookies de medição para melhorar o site. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
+  bar.innerHTML = `<p>Com sua permissão, usamos cookies para medir visitas e campanhas. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
     <div class="flex gap-2"><button class="btn btn-outline" data-c="no">Recusar</button><button class="btn btn-primary" data-c="ok">Aceitar</button></div>`;
   bar.addEventListener("click", (e) => {
     const c = e.target.dataset && e.target.dataset.c;
     if (!c) return;
     localStorage.setItem(KEY, c);
     bar.remove();
-    if (c === "ok") load();
+    if (c === "ok") {
+      window.gtag("consent", "update", {
+        analytics_storage: "granted", ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted",
+      });
+      load();
+    }
   });
   document.body.appendChild(bar);
 }
 
 // ===== Início =====
 renderModules();
-renderPlans();
-renderCompare();
+renderPlanArea();
 renderFaq();
 faqSchema();
 maskPhone($("#contact-form input[name=whats]"));
 setupAnalytics();
+setupSignupLinks();
+void loadPlans();
 $("#year").textContent = new Date().getFullYear();
 setupMenu();
 setupForm();

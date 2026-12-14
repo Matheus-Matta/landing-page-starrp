@@ -1,52 +1,75 @@
 # Landing page do Starrp
 
-Site estático (HTML, CSS e JS puros + Tailwind pelo CDN), sem build.
+Site estático (HTML, CSS e JS puros + Tailwind pelo CDN). Um script pequeno transforma o `.env` em
+`config.js`, que é a configuração pública lida pelo navegador.
 
 | Arquivo | O que é |
 | --- | --- |
 | `index.html` | a página |
 | `privacidade.html` | Política de Privacidade (LGPD) |
 | `404.html` | página de endereço não encontrado (GitHub Pages) |
-| `styles.css` | estilos próprios (botões, cards, planos, seções) |
-| `main.js` | planos, módulos, comparativo, dúvidas, animações, formulário e Analytics |
-| `assets/` | logos do Starrp, símbolo da Cosmos e a imagem de compartilhamento (`og-image.png`) |
-| `robots.txt`, `sitemap.xml` | para o Google achar as páginas |
+| `styles.css` | estilos próprios |
+| `main.js` | API de planos e leads, módulos, comparativo, formulário, Analytics e Ads |
+| `scripts/generate-config.mjs` | gera o `config.js` público a partir do `.env` |
+| `assets/` | logos, símbolo da Cosmos e imagem de compartilhamento |
+| `robots.txt`, `sitemap.xml` | descoberta e indexação pelo Google |
 
-## Ver no computador
+## Configurar e ver no computador
 
-Abra o `index.html` no navegador, ou: `npx serve .`
+Copie `.env.example` para `.env` e gere a configuração local:
 
-## O que se edita no `main.js`
+```powershell
+Copy-Item .env.example .env
+node scripts/generate-config.mjs
+npx serve .
+```
 
-No topo do arquivo:
+A chave pública usada em produção já está no `main.js`; o `.env` permite substituí-la localmente. Ela precisa
+liberar exatamente a origem usada pela landing no **Admin → Chaves públicas (landing page)**. A página consulta
+`https://rp-api.star.dev.br/api/v1/public/plans/`; se a API estiver indisponível, exibe os valores de referência.
+O cadastro abre em `https://rp.star.dev.br/cadastro` e preserva plano, UTM, GCLID, WBRAID e GBRAID.
 
-- `CONFIG.whatsapp`: número de vendas (só dígitos, com DDI e DDD).
-- `CONFIG.ga4`: ID do Google Analytics 4 (`G-XXXXXXX`). Vazio = sem medição e sem aviso de cookies.
-  Preenchido = aparece o aviso e só mede quem aceitar.
-- `PLANS`, `MODULES`, `COMPARE` e `FAQ`: preços, módulos, tabela comparativa e perguntas.
-  As perguntas também viram o "FAQ" que o Google mostra na busca.
+O formulário de demonstração envia `POST /api/v1/public/leads/` com a mesma chave. O navegador fornece o header
+`Origin` automaticamente; por isso a origem local e a origem publicada precisam estar autorizadas na chave.
+O envio inclui consentimento, código do plano, página, UTMs, identificadores de clique e o honeypot `website`.
+
+Para o GitHub Pages atual, autorize `https://matheus-matta.github.io` (a origem não inclui o caminho do
+repositório). Para `npx serve .`, autorize também a origem local exibida no terminal, normalmente
+`http://localhost:3000`. Publique o backend com as rotas novas antes desta landing.
+
+## Conteúdo da página
+
+No topo de `main.js` ficam a chave pública, o WhatsApp, o fallback dos planos, `MODULES` e `FAQ`. Preços, limites
+e módulos dos cards vêm da API. As perguntas também viram dados estruturados de FAQ.
+
+## Google Analytics e Google Ads
+
+Preencha no `.env` (local) ou nas **Variables** do ambiente `github-pages` no GitHub:
+
+- `STARRP_GA4_ID`: ID do GA4, como `G-XXXXXXXXXX`;
+- `STARRP_GOOGLE_ADS_ID`: ID da tag, como `AW-XXXXXXXXX`;
+- `STARRP_GOOGLE_ADS_CONVERSION_LABEL`: label da conversão de lead pelo WhatsApp;
+
+`STARRP_PUBLIC_API_TOKEN` é somente um override local opcional da chave pública incluída no `main.js` e não
+precisa ser cadastrado no GitHub.
+
+A medição usa Consent Mode v2 e só carrega as tags depois do aceite. São emitidos `select_content` nos CTAs,
+`begin_checkout` na escolha de plano e `generate_lead`/conversão Ads no envio válido do formulário.
 
 ## Endereço do site
 
-As páginas usam `https://matheus-matta.github.io/landing-page-starrp/` (no `index.html`, `privacidade.html`,
-`404.html`, `robots.txt` e `sitemap.xml`). Mudou o nome do repositório ou ligou um domínio próprio?
-Troque esse endereço em todos esses arquivos.
+As páginas usam `https://matheus-matta.github.io/landing-page-starrp/` em canonical, Open Graph, robots e sitemap.
+Ao ligar um domínio próprio, troque esse endereço em `index.html`, `privacidade.html`, `404.html`, `robots.txt` e
+`sitemap.xml`.
 
 ## Publicar (GitHub Pages)
 
-Configuração (uma vez só): em **Settings → Pages → Build and deployment**, escolha **Source: GitHub Actions**.
-
-Depois disso, cada push na `main` publica sozinho (`.github/workflows/pages.yml`). Para atualizar o site:
+Em **Settings → Pages → Build and deployment**, escolha **Source: GitHub Actions**. Cadastre as Variables acima
+no ambiente `github-pages`. Depois, publique com:
 
 ```powershell
 .\publicar.ps1 "o que mudou"
 ```
 
-O script salva as alterações, faz o commit e o push. Em 1 a 2 minutos o site está no ar.
-Acompanhe em **Actions** no GitHub.
-
-A cada publicação o workflow também:
-
-- coloca uma versão nova no `styles.css` e no `main.js` (`?v=...`), para quem já visitou o site receber a versão nova
-  em vez da guardada no cache do navegador;
-- atualiza a data do `sitemap.xml`, para o Google saber que a página mudou.
+O workflow gera `config.js` sem versionar os valores, coloca versão nova no CSS/JS para invalidar o cache e
+atualiza a data do sitemap.
