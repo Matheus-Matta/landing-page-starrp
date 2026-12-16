@@ -19,5 +19,5 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host ""
 Write-Host "Enviado. Em 1 a 2 minutos o site estará atualizado:"
-Write-Host "https://matheus-matta.github.io/landing-page-starrp/"
+Write-Host "https://starrp.com.br/"
 Write-Host "Acompanhe em: https://github.com/Matheus-Matta/landing-page-starrp/actions"

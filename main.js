@@ -229,9 +229,7 @@ function updatePlanSeo() {
   try {
     const schema = JSON.parse($("#product-schema").textContent);
     const software = schema["@graph"].find((item) => item["@type"] === "SoftwareApplication");
-    software.offers.lowPrice = Math.min(...prices).toFixed(2);
-    software.offers.highPrice = Math.max(...prices).toFixed(2);
-    software.offers.offerCount = String(PLANS.length);
+    software.offers.price = Math.min(...prices).toFixed(2);
     $("#product-schema").textContent = JSON.stringify(schema);
   } catch (_) { /* O schema estático continua válido. */ }
 }
@@ -483,13 +481,11 @@ function maskPhone(input) {
 }
 
 function trackEvent(name, params = {}) {
-  if (localStorage.getItem("starrp-consent-v2") !== "ok" || typeof window.gtag !== "function") return;
-  window.gtag("event", name, params);
+  window.StarrpAnalytics?.trackEvent(name, params);
 }
 
 function trackAdsConversion() {
-  if (!CONFIG.googleAdsId || !CONFIG.googleAdsConversionLabel) return;
-  trackEvent("conversion", { send_to: `${CONFIG.googleAdsId}/${CONFIG.googleAdsConversionLabel}` });
+  window.StarrpAnalytics?.trackAdsConversion();
 }
 
 function setupSignupLinks() {
@@ -501,69 +497,12 @@ function setupSignupLinks() {
   });
 }
 
-// Google tag com Consent Mode v2: Analytics e Ads só recebem dados após o aceite.
-function setupAnalytics() {
-  const tagId = CONFIG.ga4 || CONFIG.googleAdsId;
-  const hasTagManager = Boolean(window.STARRP_GTM_ID);
-  if (!tagId && !hasTagManager) return;
-  const KEY = "starrp-consent-v2";
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-  window.gtag("consent", "default", {
-    analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
-    wait_for_update: 500,
-  });
-  let loaded = false;
-  const load = () => {
-    if (loaded) return;
-    loaded = true;
-    // O contêiner do Tag Manager já é carregado no <head>. O carregador direto
-    // abaixo continua disponível quando os IDs GA4/Ads forem informados no GitHub.
-    if (!tagId) return;
-    const s = document.createElement("script");
-    s.async = true;
-    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tagId)}`;
-    document.head.appendChild(s);
-    window.gtag("js", new Date());
-    if (CONFIG.ga4) window.gtag("config", CONFIG.ga4, { anonymize_ip: true });
-    if (CONFIG.googleAdsId) window.gtag("config", CONFIG.googleAdsId);
-  };
-  const choice = localStorage.getItem(KEY);
-  if (choice === "ok") {
-    window.gtag("consent", "update", {
-      analytics_storage: "granted", ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted",
-    });
-    return load();
-  }
-  if (choice === "no") return;
-  const bar = document.createElement("div");
-  bar.className = "cookie-bar";
-  bar.setAttribute("role", "dialog");
-  bar.setAttribute("aria-label", "Aviso de cookies");
-  bar.innerHTML = `<p>Com sua permissão, usamos cookies para medir visitas e campanhas. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
-    <div class="flex gap-2"><button class="btn btn-outline" data-c="no">Recusar</button><button class="btn btn-primary" data-c="ok">Aceitar</button></div>`;
-  bar.addEventListener("click", (e) => {
-    const c = e.target.dataset && e.target.dataset.c;
-    if (!c) return;
-    localStorage.setItem(KEY, c);
-    bar.remove();
-    if (c === "ok") {
-      window.gtag("consent", "update", {
-        analytics_storage: "granted", ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted",
-      });
-      load();
-    }
-  });
-  document.body.appendChild(bar);
-}
-
 // ===== Início =====
 renderModules();
 renderPlanArea();
 renderFaq();
 faqSchema();
 maskPhone($("#contact-form input[name=whats]"));
-setupAnalytics();
 setupSignupLinks();
 void loadPlans();
 $("#year").textContent = new Date().getFullYear();

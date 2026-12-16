@@ -9,7 +9,8 @@ Site estático (HTML, CSS e JS puros + Tailwind pelo CDN). Um script pequeno tra
 | `privacidade.html` | Política de Privacidade (LGPD) |
 | `404.html` | página de endereço não encontrado (GitHub Pages) |
 | `styles.css` | estilos próprios |
-| `main.js` | API de planos e leads, módulos, comparativo, formulário, Analytics e Ads |
+| `main.js` | API de planos e leads, módulos, comparativo e formulário |
+| `analytics.js` | Consent Mode v2, Google Tag Manager, GA4, Google Ads e eventos |
 | `scripts/generate-config.mjs` | gera o `config.js` público a partir do `.env` |
 | `assets/` | logos, símbolo da Cosmos e imagem de compartilhamento |
 | `robots.txt`, `sitemap.xml` | descoberta e indexação pelo Google |
@@ -33,8 +34,7 @@ O formulário de demonstração envia `POST /api/v1/public/leads/` com a mesma c
 `Origin` automaticamente; por isso a origem local e a origem publicada precisam estar autorizadas na chave.
 O envio inclui consentimento, código do plano, página, UTMs, identificadores de clique e o honeypot `website`.
 
-Para o GitHub Pages atual, autorize `https://matheus-matta.github.io` (a origem não inclui o caminho do
-repositório). Para `npx serve .`, autorize também a origem local exibida no terminal, normalmente
+Em produção, autorize `https://starrp.com.br`. Para `npx serve .`, autorize também a origem local exibida no terminal, normalmente
 `http://localhost:3000`. Publique o backend com as rotas novas antes desta landing.
 
 ## Conteúdo da página
@@ -47,20 +47,23 @@ e módulos dos cards vêm da API. As perguntas também viram dados estruturados 
 Preencha no `.env` (local) ou nas **Variables** do ambiente `github-pages` no GitHub:
 
 - `STARRP_GA4_ID`: ID do GA4, como `G-XXXXXXXXXX`;
+- `STARRP_GTM_ID`: contêiner do Google Tag Manager, como `GTM-XXXXXXXX`;
 - `STARRP_GOOGLE_ADS_ID`: ID da tag, como `AW-XXXXXXXXX`;
 - `STARRP_GOOGLE_ADS_CONVERSION_LABEL`: label da conversão de lead pelo WhatsApp;
 
 `STARRP_PUBLIC_API_TOKEN` é somente um override local opcional da chave pública incluída no `main.js` e não
 precisa ser cadastrado no GitHub.
 
-A medição usa Consent Mode v2 e só carrega as tags depois do aceite. São emitidos `select_content` nos CTAs,
+A medição usa Consent Mode v2 no modo básico e só carrega as tags depois do aceite. São emitidos `select_content` nos CTAs,
 `begin_checkout` na escolha de plano e `generate_lead`/conversão Ads no envio válido do formulário.
 
 ## Endereço do site
 
-As páginas usam `https://matheus-matta.github.io/landing-page-starrp/` em canonical, Open Graph, robots e sitemap.
-Ao ligar um domínio próprio, troque esse endereço em `index.html`, `privacidade.html`, `404.html`, `robots.txt` e
-`sitemap.xml`.
+O endereço canônico é `https://starrp.com.br/` em canonical, Open Graph, dados estruturados, robots e sitemap.
+O arquivo `CNAME` mantém o domínio personalizado no GitHub Pages.
+
+Depois de publicar, cadastre `https://starrp.com.br/sitemap.xml` no Google Search Console e solicite a indexação da
+página inicial. No Cloudflare, mantenha o redirecionamento permanente de HTTP e `www` para `https://starrp.com.br/`.
 
 ## Publicar (GitHub Pages)
 

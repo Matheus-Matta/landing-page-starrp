@@ -612,3 +612,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   box-shadow: 0 20px 50px -20px rgba(10, 26, 58, .45); font-size: .9rem; color: var(--ink);
 }
 .cookie-bar a { color: var(--brand); text-decoration: underline; }
+.cookie-bar p { margin: 0; }
+.cookie-actions { display: flex; justify-content: flex-end; gap: .5rem; }
+.cookie-bar button, .footer-link { cursor: pointer; }
+.footer-link { border: 0; background: transparent; padding: 0; color: inherit; font: inherit; }
+.bg-navy-950 .footer-link:hover { color: #fff; }
+@media (max-width: 480px) {
+  .cookie-bar { right: 1rem; max-width: none; }
+  .cookie-actions { flex-direction: column-reverse; }
+  .cookie-actions .btn { width: 100%; }
+}

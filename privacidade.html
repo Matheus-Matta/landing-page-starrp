@@ -2,15 +2,29 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("consent", "default", {
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      wait_for_update: 500
+    });
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Política de Privacidade — Starrp</title>
   <meta name="description" content="Como o Starrp (Stardev Ltda) trata os dados pessoais de quem visita este site, conforme a LGPD." />
-  <link rel="canonical" href="https://matheus-matta.github.io/landing-page-starrp/privacidade.html" />
+  <link rel="canonical" href="https://starrp.com.br/privacidade.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://starrp.com.br/privacidade.html" />
+  <meta name="robots" content="index, follow, max-snippet:-1" />
   <meta name="theme-color" content="#0a1a3a" />
   <link rel="icon" type="image/png" href="assets/favicon-32.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
   <style>
     :root { --ink: #0a1a3a; --muted: #475a7a; --brand: #2563eb; --line: #e3e9f3; }
     * { box-sizing: border-box; }
@@ -30,6 +44,7 @@
     .box p { margin: .2rem 0; }
     a { color: var(--brand); }
     footer { border-top: 1px solid var(--line); padding: 1.5rem 0; font-size: .85rem; color: var(--muted); }
+    footer .footer-link { color: var(--brand); text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -42,7 +57,7 @@
 
   <main class="wrap">
     <h1>Política de Privacidade</h1>
-    <p class="updated">Última atualização: 13 de dezembro de 2026</p>
+    <p class="updated">Última atualização: 16 de dezembro de 2026</p>
 
     <p>Esta política explica como a Stardev Ltda, responsável pelo Starrp, trata os dados pessoais de quem visita este site e entra em contato com a gente, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).</p>
 
@@ -64,7 +79,7 @@
     <p>Não vendemos nem alugamos dados pessoais. A conversa acontece pelo WhatsApp, serviço da Meta, que tem a própria política de privacidade. Se você aceitar os cookies, dados de navegação e atribuição de campanha podem ser tratados pelo Google Analytics e Google Ads para medir o desempenho do site e das campanhas.</p>
 
     <h2>4. Cookies</h2>
-    <p>O site funciona sem cookies de medição. Google Analytics e Google Ads só são carregados depois que você clica em “Aceitar”. Até lá, o Consent Mode v2 mantém o armazenamento analítico e publicitário negado. Você pode mudar de ideia limpando os dados do site no navegador.</p>
+    <p>O site funciona sem cookies de medição. Google Analytics e Google Ads só são carregados depois que você clica em “Aceitar”. Até lá, o Consent Mode v2 mantém o armazenamento analítico e publicitário negado. Você pode mudar de ideia a qualquer momento em “Preferências de cookies”, no rodapé.</p>
 
     <h2>5. Por quanto tempo guardamos</h2>
     <p>Mantemos as conversas pelo tempo necessário para o atendimento e a relação comercial. Se você não virar cliente, pode pedir a exclusão a qualquer momento.</p>
@@ -88,7 +103,9 @@
   </main>
 
   <footer>
-    <div class="wrap">Stardev Ltda · CNPJ 69.462.583/0001-79 · Rua Mauricio de Abreu, 786 · CEP 24425-300</div>
+    <div class="wrap">Stardev Ltda · CNPJ 69.462.583/0001-79 · Rua Mauricio de Abreu, 786 · CEP 24425-300 · <button type="button" class="footer-link" data-cookie-settings>Preferências de cookies</button></div>
   </footer>
+  <script src="config.js"></script>
+  <script src="analytics.js" defer></script>
 </body>
 </html>

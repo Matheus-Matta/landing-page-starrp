@@ -30,6 +30,7 @@ jobs:
         env:
           STARRP_API_URL: https://rp-api.star.dev.br
           STARRP_APP_URL: https://rp.star.dev.br
+          STARRP_GTM_ID: ${{ vars.STARRP_GTM_ID }}
           STARRP_GA4_ID: ${{ vars.STARRP_GA4_ID }}
           STARRP_GOOGLE_ADS_ID: ${{ vars.STARRP_GOOGLE_ADS_ID }}
           STARRP_GOOGLE_ADS_CONVERSION_LABEL: ${{ vars.STARRP_GOOGLE_ADS_CONVERSION_LABEL }}
@@ -38,7 +39,7 @@ jobs:
       - name: Separa só os arquivos do site
         run: |
           mkdir _site
-          cp -r index.html privacidade.html 404.html robots.txt sitemap.xml styles.css main.js config.js assets .nojekyll _site/
+          cp -r index.html privacidade.html 404.html robots.txt sitemap.xml styles.css main.js analytics.js config.js CNAME assets .nojekyll _site/
 
       # Cada publicação ganha uma versão nova no CSS/JS, então o navegador de quem
       # já visitou o site baixa a versão atualizada em vez de usar a do cache.
@@ -47,7 +48,7 @@ jobs:
         run: |
           v="${GITHUB_SHA::8}"
           today="$(date -u +%Y-%m-%d)"
-          sed -i -E "s#(href=\"[^\"]*styles\.css)(\?v=[^\"]*)?\"#\1?v=${v}\"#g; s#(src=\"[^\"]*(main|config)\.js)(\?v=[^\"]*)?\"#\1?v=${v}\"#g" _site/*.html
+          sed -i -E "s#(href=\"[^\"]*styles\.css)(\?v=[^\"]*)?\"#\1?v=${v}\"#g; s#(src=\"[^\"]*(main|analytics|config)\.js)(\?v=[^\"]*)?\"#\1?v=${v}\"#g" _site/*.html
           sed -i -E "s#<lastmod>[^<]*</lastmod>#<lastmod>${today}</lastmod>#g" _site/sitemap.xml
           grep -h -o 'styles\.css?v=[^"]*\|main\.js?v=[^"]*' _site/*.html || true
 

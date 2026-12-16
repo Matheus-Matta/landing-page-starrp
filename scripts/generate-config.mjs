@@ -31,6 +31,7 @@ const config = {
   PUBLIC_API_TOKEN: value("STARRP_PUBLIC_API_TOKEN"),
   API_URL: value("STARRP_API_URL", "https://rp-api.star.dev.br"),
   APP_URL: value("STARRP_APP_URL", "https://rp.star.dev.br"),
+  GTM_ID: value("STARRP_GTM_ID"),
   GA4_ID: value("STARRP_GA4_ID"),
   GOOGLE_ADS_ID: value("STARRP_GOOGLE_ADS_ID"),
   GOOGLE_ADS_CONVERSION_LABEL: value("STARRP_GOOGLE_ADS_CONVERSION_LABEL"),
