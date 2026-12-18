@@ -12,6 +12,7 @@
   const hasGa4 = validId(GA4_ID, /^G-[A-Z0-9]+$/);
   const hasAds = validId(ADS_ID, /^AW-[A-Z0-9]+$/);
   const primaryId = hasGtm ? GTM_ID : hasGa4 ? GA4_ID : hasAds ? ADS_ID : "";
+  const LINKER_DOMAINS = ["starrp.com.br", "rp.star.dev.br"];
   let loaded = false;
 
   window.dataLayer = window.dataLayer || [];
@@ -33,6 +34,7 @@
   function loadGoogleTag() {
     if (loaded || !primaryId) return;
     loaded = true;
+    window.gtag("set", "linker", { domains: LINKER_DOMAINS, accept_incoming: true });
     window.gtag("js", new Date());
     if (hasGa4 && primaryId !== GA4_ID) window.gtag("config", GA4_ID);
     if (hasAds && primaryId !== ADS_ID) window.gtag("config", ADS_ID);

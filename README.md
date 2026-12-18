@@ -57,6 +57,10 @@ precisa ser cadastrado no GitHub.
 A medição usa Consent Mode v2 no modo básico e só carrega as tags depois do aceite. São emitidos `select_content` nos CTAs,
 `begin_checkout` na escolha de plano e `generate_lead`/conversão Ads no envio válido do formulário.
 
+O Google tag configura o linker entre `starrp.com.br` e `rp.star.dev.br` para preservar a sessão no cadastro. Para
+completar o cross-domain, os dois domínios precisam usar o mesmo ID `G-` e também devem ser incluídos em **GA4 →
+Administrador → Fluxos de dados → Configurar definições da tag → Configurar seus domínios**.
+
 ## Endereço do site
 
 O endereço canônico é `https://starrp.com.br/` em canonical, Open Graph, dados estruturados, robots e sitemap.

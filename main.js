@@ -70,6 +70,9 @@ const FAQ = [
   ["Como funciona o precificador da concorrência?", "O Starrp pesquisa o preço dos seus produtos no mercado de hora em hora, confere se cada oferta é mesmo o seu produto e compara com a mediana. Quando vale ajustar, ele sugere um preço que nunca fica abaixo do seu custo mais a margem mínima, e você aprova ou recusa."],
   ["O que é a Cosmos?", "É a assistente de IA do Starrp. Você pergunta em português sobre vendas, estoque e clientes, e ela responde com base nos dados da sua conta. Também executa tarefas supervisionadas e está incluída nos planos que a exibem."],
   ["O Starrp também cuida de serviços e da equipe?", "Sim. Há orçamentos com aceite, ordens de serviço, tarefas em quadros, agenda e RH com férias, ausências, recrutamento e página pública de vagas, conforme o plano."],
+  ["O Starrp serve para quais tipos de loja?", "O Starrp atende lojas de roupas, móveis e variedades, mercados, minimercados, pequenas empresas, assistências técnicas e redes com várias filiais. Os recursos podem ser usados conforme a rotina e o plano de cada negócio."],
+  ["O Starrp integra vendas, estoque e financeiro?", "Sim. Cada venda atualiza o estoque e o caixa, enquanto contas a pagar e receber, compras, Pix, notas fiscais e relatórios permanecem conectados no mesmo sistema de gestão."],
+  ["Posso testar o sistema sem cartão de crédito?", "Sim. O teste é grátis por 7 dias e não exige cartão de crédito. Você pode criar a conta e conhecer o PDV, o estoque e os demais recursos disponíveis no período de avaliação."],
 ];
 
 // ===== Utilitários =====
