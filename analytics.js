@@ -99,7 +99,9 @@
     });
   }
 
-  window.StarrpAnalytics = { init, openPreferences: showBanner, trackEvent, trackAdsConversion };
+  const hasConsent = () => readConsent() === "ok";
+
+  window.StarrpAnalytics = { init, openPreferences: showBanner, trackEvent, trackAdsConversion, hasConsent };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init, { once: true });
   } else {

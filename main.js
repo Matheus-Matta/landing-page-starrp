@@ -491,7 +491,20 @@ function trackAdsConversion() {
   window.StarrpAnalytics?.trackAdsConversion();
 }
 
+// O aceite de cookies fica no localStorage deste domínio: o app recebe `consent=granted` no link para
+// medir o cadastro (sign_up). Aplicado no clique, porque a pessoa pode aceitar depois de a página montar.
+function passConsentToSignup(event) {
+  const link = event.target.closest?.("a[href]");
+  if (!link || !window.StarrpAnalytics?.hasConsent()) return;
+  const url = new URL(link.href);
+  if (url.origin !== new URL(CONFIG.appBase).origin || url.pathname !== "/cadastro") return;
+  url.searchParams.set("consent", "granted");
+  link.href = url.toString();
+}
+
 function setupSignupLinks() {
+  document.addEventListener("click", passConsentToSignup, true);
+  document.addEventListener("auxclick", passConsentToSignup, true);
   document.querySelectorAll("[data-signup-link]").forEach((link) => {
     link.href = signupUrl();
     link.addEventListener("click", () => trackEvent("select_content", {

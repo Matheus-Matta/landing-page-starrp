@@ -61,6 +61,11 @@ O Google tag configura o linker entre `starrp.com.br` e `rp.star.dev.br` para pr
 completar o cross-domain, os dois domínios precisam usar o mesmo ID `G-` e também devem ser incluídos em **GA4 →
 Administrador → Fluxos de dados → Configurar definições da tag → Configurar seus domínios**.
 
+A inscrição é medida no app, não aqui: quando a pessoa aceitou os cookies, o link de cadastro recebe
+`consent=granted` e a tela `/cadastro` do app carrega o GA4 e envia `sign_up` depois de criar a conta. Marque
+`sign_up` como **evento principal** no GA4 (e importe no Google Ads, se usar). Não use conversão por URL: depois
+do cadastro o app abre `/`, a mesma página de qualquer login.
+
 ## Endereço do site
 
 O endereço canônico é `https://starrp.com.br/` em canonical, Open Graph, dados estruturados, robots e sitemap.
